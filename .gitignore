@@ -1,0 +1,20 @@
+# Dataset files
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Colab
+.ipynb_checkpoints/
+
+# Model files - add selectively later
+*.h5
+*.keras
+*.tflite
+
+# Secrets
+kaggle.json
+.env
