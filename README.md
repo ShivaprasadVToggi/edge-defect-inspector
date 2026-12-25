@@ -45,7 +45,7 @@ The project follows five lifecycle phases.
 |---|---|---|
 | Phase 1 | Requirements Audit | Completed |
 | Phase 2 | Data Audit and Preprocessing | Completed |
-| Phase 3 | FP32 Model Development | Upcoming |
+| Phase 3 | FP32 Model Development | Completed |
 | Phase 4 | Model Quantization | Upcoming |
 | Phase 5 | Audit and Application | Upcoming |
 
@@ -106,14 +106,19 @@ The updated manifests, duplicate report, audit report, and class distribution vi
 
 ### Phase 3 – FP32 Model Development
 
-Planned implementation:
+Completed implementation:
 
-- TensorFlow `tf.data` input pipeline.
-- 3-layer CNN baseline.
-- MobileNetV3 transfer learning.
-- Two-phase fine-tuning.
-- Model evaluation using classification metrics.
-- Grad-CAM visualization for model explainability.
+- TensorFlow `tf.data` input pipeline (`src/dataset.py`) reading strictly from `data/manifests/*.csv`.
+- 3-layer CNN baseline (no BatchNorm) and two-phase `MobileNetV3Small` FP32 fine-tuning (`src/train.py`, keeping all 34 backbone BatchNorm layers frozen during Phase 2).
+- Locked `test.csv` evaluation and confusion matrices (`src/evaluate_fp32.py`).
+- Grad-CAM explainability audits for correct samples and failed predictions (`src/gradcam.py`).
+
+**Phase 3 (`FP32` Test Set) Results (`test.csv`, n = 270)**
+
+| Model (`FP32`) | Test Accuracy | Macro-F1 | Worst-Class Recall | Errors |
+| :--- | :---: | :---: | :---: | :---: |
+| Baseline 3-Layer CNN | `90.37%` (244/270) | `0.9020` | `73.33%` (`pitted_surface`) | 26 |
+| `MobileNetV3Small` (2-Phase) | **`99.63%`** (269/270) | **`0.9963`** | **`97.78%`** (`inclusion`) | 1 (`inclusion_283.jpg` → `scratches`, 90.6%) |
 
 ### Phase 4 – Model Quantization
 
@@ -279,10 +284,8 @@ All benchmark values will be reported from actual experimental runs.
 
 ## Project Status
 
-**Current milestone:** Requirements Audit and Data Audit completed.
+**Current milestone:** Requirements Audit, Data Audit, and Phase 3 FP32 Model Development completed.
 
-The complete 1,800-image dataset has been audited. One exact duplicate was excluded, leaving 1,799 unique images. The dataset has been stratified, preprocessed, and validated.
+The complete 1,800-image dataset has been audited (1,799 unique images after deduplication), and both the Baseline CNN (`90.37%` test accuracy) and two-phase `MobileNetV3Small` FP32 (`99.63%` test accuracy, `0.9963` Macro-F1) models have been trained, evaluated on locked `test.csv`, and audited with Grad-CAM.
 
-The updated Phase 2 artifacts have been pushed to the GitHub `main` branch.
-
-**Next milestone:** Phase 3 – FP32 Model Development, beginning with the TensorFlow input pipeline and 3-layer CNN baseline.
+**Next milestone:** Phase 4 – TFLite Model Quantization (FP32, FP16, Dynamic INT8, Full Integer INT8) and CPU benchmarking.

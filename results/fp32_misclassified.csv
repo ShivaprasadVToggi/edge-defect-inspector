@@ -1,0 +1,2 @@
+file_path,processed_file_path,true_class_id,true_class,pred_class_id,pred_class,confidence,true_class_prob
+data/raw/NEU-DET/validation/images/inclusion/inclusion_283.jpg,data/processed/test/inclusion_283_processed.png,1,inclusion,5,scratches,0.9056614637374878,0.08569429069757462

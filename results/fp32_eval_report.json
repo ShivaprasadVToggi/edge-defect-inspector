@@ -1,0 +1,208 @@
+{
+  "test_manifest": "data/manifests/test.csv",
+  "num_classes": 6,
+  "class_names": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "baseline_cnn_fp32": {
+    "model_path": "models\\baseline_cnn_fp32.keras",
+    "num_test_samples": 270,
+    "test_accuracy": 0.9037037037037037,
+    "macro_f1": 0.9020491585708976,
+    "worst_class_recall": 0.7333333333333333,
+    "worst_recall_class": "pitted_surface",
+    "per_class": {
+      "crazing": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9777777777777777,
+        "f1": 0.967032967032967,
+        "support": 45
+      },
+      "inclusion": {
+        "precision": 0.851063829787234,
+        "recall": 0.8888888888888888,
+        "f1": 0.8695652173913043,
+        "support": 45
+      },
+      "patches": {
+        "precision": 0.9347826086956522,
+        "recall": 0.9555555555555556,
+        "f1": 0.945054945054945,
+        "support": 45
+      },
+      "pitted_surface": {
+        "precision": 0.8461538461538461,
+        "recall": 0.7333333333333333,
+        "f1": 0.7857142857142857,
+        "support": 45
+      },
+      "rolled-in_scale": {
+        "precision": 0.9574468085106383,
+        "recall": 1.0,
+        "f1": 0.9782608695652174,
+        "support": 45
+      },
+      "scratches": {
+        "precision": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "f1": 0.8666666666666667,
+        "support": 45
+      }
+    },
+    "confusion_matrix": [
+      [
+        44,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        40,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        43,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        33,
+        2,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        1,
+        0,
+        39
+      ]
+    ],
+    "confusion_matrix_plot": "results\\baseline_cnn_confusion_matrix.png"
+  },
+  "mobilenetv3_fp32": {
+    "model_path": "models\\mobilenetv3_fp32.keras",
+    "num_test_samples": 270,
+    "test_accuracy": 0.9962962962962963,
+    "macro_f1": 0.9962958389924682,
+    "worst_class_recall": 0.9777777777777777,
+    "worst_recall_class": "inclusion",
+    "per_class": {
+      "crazing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      },
+      "inclusion": {
+        "precision": 1.0,
+        "recall": 0.9777777777777777,
+        "f1": 0.9887640449438202,
+        "support": 45
+      },
+      "patches": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      },
+      "pitted_surface": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      },
+      "rolled-in_scale": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      },
+      "scratches": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1": 0.989010989010989,
+        "support": 45
+      }
+    },
+    "confusion_matrix": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        44,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        45
+      ]
+    ],
+    "confusion_matrix_plot": "results\\mobilenetv3_fp32_confusion_matrix.png"
+  },
+  "mobilenetv3_misclassified_count": 1,
+  "mobilenetv3_misclassified_csv": "results\\fp32_misclassified.csv"
+}
