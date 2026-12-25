@@ -84,7 +84,7 @@ Implemented operations:
 
 **Class Distribution**
 
-Each of the six classes originally contained 300 images. One exact duplicate (`patches_135.jpg`) was identified and excluded.
+Each of the six classes originally contained 300 images. One exact duplicate (`patches_105.jpg`) was identified and excluded.
 
 The resulting dataset contains 1,799 unique images.
 
@@ -156,16 +156,61 @@ edge-defect-inspector/
 │       └── class_distribution.png
 │
 ├── notebooks/
-│   └── 01_data_audit_preprocessing.ipynb
+│   └── 01_data_audit_preprocessing.ipynb   # (planned / Colab)
 │
 ├── src/
 │   └── data_split.py
 │
+├── models/                   # Saved Keras / SavedModel / TFLite artifacts (not tracked)
+├── results/                  # Benchmark CSVs, plots, and evaluation reports
+├── app/                      # Side-by-side Streamlit comparison app
+├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
 Additional model development, quantization, benchmarking, and application modules will be added as their respective phases are implemented.
+
+## Environment Setup
+
+> **Python Requirement:** Use **Python 3.10 or 3.11**. This project pins `tensorflow==2.15.0` and `numpy<2.0` for TensorFlow Lite stability, which are incompatible with Python 3.12+.
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/ShivaprasadVToggi/edge-defect-inspector.git
+   cd edge-defect-inspector
+   ```
+
+2. **Create a virtual environment (`.venv`)**
+
+   - Using standard Python 3.10/3.11:
+     ```bash
+     python -m venv .venv
+     ```
+   - Or using `uv` (recommended if Python 3.12+ is your system default):
+     ```bash
+     uv python install 3.11
+     uv venv --python 3.11 --seed .venv
+     ```
+
+3. **Activate the virtual environment**
+
+   - **Windows (PowerShell):**
+     ```powershell
+     .\.venv\Scripts\Activate.ps1
+     ```
+   - **macOS / Linux:**
+     ```bash
+     source .venv/bin/activate
+     ```
+
+4. **Install dependencies**
+
+   ```bash
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
 ## Dataset Setup
 
@@ -211,6 +256,17 @@ The final pipeline will be evaluated using:
 - Sample-level failure analysis and Grad-CAM visualizations.
 
 All benchmark values will be reported from actual experimental runs.
+
+### Benchmark Results
+
+`[Pending CPU benchmark runs]`
+
+| Model Variant | Size (MB) | Compression | CPU p50 Latency (ms) | p95 Latency (ms) | Peak RAM (MB) | Macro-F1 | Worst-Class Recall |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| FP32 (Keras / TFLite) | — | — | — | — | — | — | — |
+| FP16 (TFLite) | — | — | — | — | — | — | — |
+| Dynamic INT8 (TFLite) | — | — | — | — | — | — | — |
+| Full Integer INT8 (TFLite) | — | — | — | — | — | — | — |
 
 ## Team
 
