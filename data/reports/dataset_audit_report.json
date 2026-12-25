@@ -1,0 +1,8 @@
+{
+    "total_raw_images": 1440,
+    "canonical_images_count": 1439,
+    "train_images_count": 1007,
+    "val_images_count": 216,
+    "test_images_count": 216,
+    "calibration_images_count": 150
+}
