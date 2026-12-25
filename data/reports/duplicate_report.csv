@@ -1,2 +1,2 @@
-file_path,class,width,height,mode,channels,format,md5_hash
-data/raw/NEU-DET/train/images/patches/patches_105.jpg,patches,200,200,RGB,3,.jpg,24f39e0f91f95e4c785052ac4d3e49a6
+file_path,class,source_subset,md5_hash
+data/raw/NEU-DET/train/images/patches/patches_105.jpg,patches,train,24f39e0f91f95e4c785052ac4d3e49a6

@@ -1,8 +1,27 @@
 {
-    "total_raw_images": 1440,
-    "canonical_images_count": 1439,
-    "train_images_count": 1007,
-    "val_images_count": 216,
-    "test_images_count": 216,
-    "calibration_images_count": 150
+    "total_raw_images": 1800,
+    "images_per_class_scanned": {
+        "crazing": 300,
+        "inclusion": 300,
+        "patches": 300,
+        "pitted_surface": 300,
+        "rolled-in_scale": 300,
+        "scratches": 300
+    },
+    "images_per_source_directory": {
+        "train": 1440,
+        "validation": 360
+    },
+    "corrupted_image_count": 0,
+    "exact_duplicate_count": 1,
+    "final_unique_image_count": 1799,
+    "train_images_count": 1259,
+    "val_images_count": 270,
+    "test_images_count": 270,
+    "calibration_images_count": 150,
+    "image_dimensions_and_format": {
+        "raw": "200x200 Gray/RGB",
+        "processed": "224x224 RGB PNG"
+    },
+    "preprocessing_status": "Complete"
 }
