@@ -1,0 +1,88 @@
+{
+  "success": true,
+  "quantization_type": "Full Integer INT8",
+  "source_saved_model": "models/mobilenetv3_fp32_savedmodel",
+  "fp32_tflite_reference": "models/mobilenetv3_fp32.tflite",
+  "output_model": "models/mobilenetv3_full_int8.tflite",
+  "calibration_manifest": "data/manifests/calibration.csv",
+  "calibration_samples": 150,
+  "tensorflow_version": "2.15.0",
+  "python_version": "3.11.16",
+  "settings": {
+    "optimizations": [
+      "Optimize.DEFAULT"
+    ],
+    "supported_ops": [
+      "TFLITE_BUILTINS_INT8"
+    ],
+    "representative_dataset": true,
+    "inference_input_type": "tf.int8",
+    "inference_output_type": "tf.int8",
+    "full_integer_int8": true
+  },
+  "int8_full_size_bytes": 1237416,
+  "int8_full_size_mb": 1.237,
+  "int8_full_size_mib": 1.18,
+  "fp32_tflite_size_bytes": 3762736,
+  "fp32_tflite_size_mib": 3.588,
+  "compression_ratio_fp32_over_int8_full": 3.040801,
+  "model_size_reduction_percent": 67.114,
+  "input_details": [
+    {
+      "name": "serving_default_input_rgb_0_255:0",
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "dtype": "int8",
+      "scale": 1.0,
+      "zero_point": -128
+    }
+  ],
+  "output_details": [
+    {
+      "name": "StatefulPartitionedCall:0",
+      "shape": [
+        1,
+        6
+      ],
+      "dtype": "int8",
+      "scale": 0.00390625,
+      "zero_point": -128
+    }
+  ],
+  "flatbuffer_verification": {
+    "tensor_counts": {
+      "INT32": 56,
+      "INT8": 169
+    },
+    "constant_counts": {
+      "INT32": 56,
+      "INT8": 56
+    },
+    "operator_counts": {
+      "ADD": 7,
+      "CONV_2D": 41,
+      "DEPTHWISE_CONV_2D": 11,
+      "FULLY_CONNECTED": 1,
+      "HARD_SWISH": 18,
+      "MEAN": 10,
+      "MUL": 19,
+      "PAD": 4,
+      "SOFTMAX": 1
+    },
+    "float32_tensor_count": 0,
+    "int8_tensor_count": 169,
+    "int32_tensor_count": 56
+  },
+  "val_sanity_check": {
+    "manifest": "data/manifests/val.csv",
+    "num_samples": 270,
+    "correct": 152,
+    "val_accuracy": 0.562963,
+    "quantization_formula_input": "np.clip(np.round(x / scale + zero_point), -128, 127).astype(np.int8)",
+    "dequantization_formula_output": "(q_out.astype(np.float32) - out_zp) * out_scale"
+  }
+}
