@@ -1,0 +1,584 @@
+{
+  "test_manifest": "data/manifests/test.csv",
+  "num_test_samples": 270,
+  "class_names": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "environment": {
+    "cpu_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_architecture": "AMD64",
+    "logical_cpu_count": 16,
+    "operating_system": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.16",
+    "tensorflow_version": "2.15.0",
+    "tflite_interpreter": "tf.lite.Interpreter",
+    "num_threads": 4,
+    "batch_size": 1,
+    "warmup_inferences": 20,
+    "measured_inferences": 270,
+    "timing_method": "time.perf_counter() strictly around interpreter.invoke() on preloaded RAM tensors",
+    "memory_method": "Separate process-RSS profiling run; psutil Process.memory_info().rss polled every 5 ms"
+  },
+  "variants": [
+    {
+      "key": "mv3_fp32",
+      "label": "MV3Small \u2014 TFLite FP32",
+      "model_path": "models/mobilenetv3_fp32.tflite",
+      "size_bytes": 3762736,
+      "size_mb": 3.763,
+      "size_mib": 3.588,
+      "compression_ratio_vs_std_fp32": 1.0,
+      "float32_tensor_count": 222,
+      "tensor_counts": {
+        "FLOAT32": 222,
+        "INT32": 3
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "avg_ms": 1.358,
+      "p50_ms": 1.28,
+      "p95_ms": 1.773,
+      "min_ms": 1.019,
+      "max_ms": 2.586,
+      "fps": 736.245,
+      "baseline_rss_mb": 677.691,
+      "peak_rss_mb": 680.801,
+      "peak_rss_increase_mb": 3.109,
+      "test_accuracy": 0.996296,
+      "correct": 269,
+      "total": 270,
+      "macro_f1": 0.996296,
+      "worst_class_recall": 0.977778,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 0.977778,
+        "patches": 1.0,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 100.0,
+      "flips_vs_std_fp32": 0
+    },
+    {
+      "key": "mv3_fp16",
+      "label": "MV3Small \u2014 TFLite FP16",
+      "model_path": "models/mobilenetv3_fp16.tflite",
+      "size_bytes": 1939016,
+      "size_mb": 1.939,
+      "size_mib": 1.849,
+      "compression_ratio_vs_std_fp32": 1.9405,
+      "float32_tensor_count": 222,
+      "tensor_counts": {
+        "FLOAT16": 109,
+        "FLOAT32": 222,
+        "INT32": 3
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "avg_ms": 1.258,
+      "p50_ms": 1.251,
+      "p95_ms": 1.647,
+      "min_ms": 1.031,
+      "max_ms": 2.366,
+      "fps": 794.787,
+      "baseline_rss_mb": 685.566,
+      "peak_rss_mb": 688.605,
+      "peak_rss_increase_mb": 3.039,
+      "test_accuracy": 0.996296,
+      "correct": 269,
+      "total": 270,
+      "macro_f1": 0.996296,
+      "worst_class_recall": 0.977778,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 0.977778,
+        "patches": 1.0,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 100.0,
+      "flips_vs_std_fp32": 0
+    },
+    {
+      "key": "mv3_dyn_int8",
+      "label": "MV3Small \u2014 Dynamic INT8",
+      "model_path": "models/mobilenetv3_int8_dynamic.tflite",
+      "size_bytes": 1129600,
+      "size_mb": 1.13,
+      "size_mib": 1.077,
+      "compression_ratio_vs_std_fp32": 3.331,
+      "float32_tensor_count": 176,
+      "tensor_counts": {
+        "FLOAT32": 176,
+        "INT32": 3,
+        "INT8": 46
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "avg_ms": 71.295,
+      "p50_ms": 67.54,
+      "p95_ms": 109.942,
+      "min_ms": 24.789,
+      "max_ms": 131.513,
+      "fps": 14.026,
+      "baseline_rss_mb": 676.891,
+      "peak_rss_mb": 682.898,
+      "peak_rss_increase_mb": 6.008,
+      "test_accuracy": 0.996296,
+      "correct": 269,
+      "total": 270,
+      "macro_f1": 0.996296,
+      "worst_class_recall": 0.977778,
+      "worst_recall_class": "scratches",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 1.0,
+        "patches": 1.0,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 1.0,
+        "scratches": 0.977778
+      },
+      "agreement_vs_std_fp32_pct": 99.259,
+      "flips_vs_std_fp32": 2
+    },
+    {
+      "key": "mv3_full_int8",
+      "label": "MV3Small \u2014 Full INT8",
+      "model_path": "models/mobilenetv3_full_int8.tflite",
+      "size_bytes": 1237416,
+      "size_mb": 1.237,
+      "size_mib": 1.18,
+      "compression_ratio_vs_std_fp32": 3.0408,
+      "float32_tensor_count": 0,
+      "tensor_counts": {
+        "INT32": 56,
+        "INT8": 169
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "int8",
+        "scale": 1.0,
+        "zero_point": -128
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "int8",
+        "scale": 0.00390625,
+        "zero_point": -128
+      },
+      "avg_ms": 108.101,
+      "p50_ms": 107.247,
+      "p95_ms": 145.516,
+      "min_ms": 30.994,
+      "max_ms": 187.897,
+      "fps": 9.251,
+      "baseline_rss_mb": 565.469,
+      "peak_rss_mb": 566.691,
+      "peak_rss_increase_mb": 1.223,
+      "test_accuracy": 0.559259,
+      "correct": 151,
+      "total": 270,
+      "macro_f1": 0.465056,
+      "worst_class_recall": 0.0,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 0.577778,
+        "inclusion": 0.0,
+        "patches": 0.977778,
+        "pitted_surface": 0.8,
+        "rolled-in_scale": 0.0,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 56.296,
+      "flips_vs_std_fp32": 118
+    },
+    {
+      "key": "mv3_min_fp32",
+      "label": "MV3Small-Min \u2014 TFLite FP32",
+      "model_path": "models/mobilenetv3_min_fp32.tflite",
+      "size_bytes": 1734548,
+      "size_mb": 1.735,
+      "size_mib": 1.654,
+      "compression_ratio_vs_std_fp32": 2.1693,
+      "float32_tensor_count": 122,
+      "tensor_counts": {
+        "FLOAT32": 122,
+        "INT32": 2
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "avg_ms": 0.865,
+      "p50_ms": 0.818,
+      "p95_ms": 1.148,
+      "min_ms": 0.649,
+      "max_ms": 2.092,
+      "fps": 1156.117,
+      "baseline_rss_mb": 684.508,
+      "peak_rss_mb": 687.758,
+      "peak_rss_increase_mb": 3.25,
+      "test_accuracy": 0.996296,
+      "correct": 269,
+      "total": 270,
+      "macro_f1": 0.996296,
+      "worst_class_recall": 0.977778,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 0.977778,
+        "patches": 1.0,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 100.0,
+      "flips_vs_std_fp32": 0
+    },
+    {
+      "key": "mv3_min_fp16",
+      "label": "MV3Small-Min \u2014 TFLite FP16",
+      "model_path": "models/mobilenetv3_min_fp16.tflite",
+      "size_bytes": 895884,
+      "size_mb": 0.896,
+      "size_mib": 0.854,
+      "compression_ratio_vs_std_fp32": 4.2,
+      "float32_tensor_count": 122,
+      "tensor_counts": {
+        "FLOAT16": 72,
+        "FLOAT32": 122,
+        "INT32": 2
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "avg_ms": 0.849,
+      "p50_ms": 0.811,
+      "p95_ms": 1.068,
+      "min_ms": 0.646,
+      "max_ms": 1.374,
+      "fps": 1178.209,
+      "baseline_rss_mb": 691.391,
+      "peak_rss_mb": 693.008,
+      "peak_rss_increase_mb": 1.617,
+      "test_accuracy": 0.996296,
+      "correct": 269,
+      "total": 270,
+      "macro_f1": 0.996296,
+      "worst_class_recall": 0.977778,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 0.977778,
+        "patches": 1.0,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 100.0,
+      "flips_vs_std_fp32": 0
+    },
+    {
+      "key": "mv3_min_dyn_int8",
+      "label": "MV3Small-Min \u2014 Dynamic INT8",
+      "model_path": "models/mobilenetv3_min_dynamic_int8.tflite",
+      "size_bytes": 553064,
+      "size_mb": 0.553,
+      "size_mib": 0.527,
+      "compression_ratio_vs_std_fp32": 6.8034,
+      "float32_tensor_count": 93,
+      "tensor_counts": {
+        "FLOAT32": 93,
+        "INT32": 2,
+        "INT8": 29
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "float32",
+        "scale": 0.0,
+        "zero_point": 0
+      },
+      "avg_ms": 40.919,
+      "p50_ms": 40.689,
+      "p95_ms": 75.102,
+      "min_ms": 8.3,
+      "max_ms": 93.972,
+      "fps": 24.438,
+      "baseline_rss_mb": 686.641,
+      "peak_rss_mb": 692.73,
+      "peak_rss_increase_mb": 6.09,
+      "test_accuracy": 0.988889,
+      "correct": 267,
+      "total": 270,
+      "macro_f1": 0.988798,
+      "worst_class_recall": 0.933333,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 0.933333,
+        "patches": 1.0,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 99.259,
+      "flips_vs_std_fp32": 2
+    },
+    {
+      "key": "mv3_min_full_int8",
+      "label": "MV3Small-Min \u2014 Full INT8",
+      "model_path": "models/mobilenetv3_min_full_int8.tflite",
+      "size_bytes": 622600,
+      "size_mb": 0.623,
+      "size_mib": 0.594,
+      "compression_ratio_vs_std_fp32": 6.0436,
+      "float32_tensor_count": 0,
+      "tensor_counts": {
+        "INT32": 37,
+        "INT8": 87
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "int8",
+        "scale": 1.0,
+        "zero_point": -128
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "int8",
+        "scale": 0.00390625,
+        "zero_point": -128
+      },
+      "avg_ms": 0.924,
+      "p50_ms": 0.966,
+      "p95_ms": 1.218,
+      "min_ms": 0.694,
+      "max_ms": 1.684,
+      "fps": 1082.239,
+      "baseline_rss_mb": 575.355,
+      "peak_rss_mb": 577.035,
+      "peak_rss_increase_mb": 1.68,
+      "test_accuracy": 0.72963,
+      "correct": 197,
+      "total": 270,
+      "macro_f1": 0.661861,
+      "worst_class_recall": 0.0,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 0.0,
+        "patches": 0.933333,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 0.444444,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 73.333,
+      "flips_vs_std_fp32": 72
+    },
+    {
+      "key": "mv3_min_int16x8",
+      "label": "MV3Small-Min \u2014 Strict INT16x8",
+      "model_path": "models/mobilenetv3_min_int16x8.tflite",
+      "size_bytes": 697296,
+      "size_mb": 0.697,
+      "size_mib": 0.665,
+      "compression_ratio_vs_std_fp32": 5.3962,
+      "float32_tensor_count": 0,
+      "tensor_counts": {
+        "INT16": 52,
+        "INT32": 2,
+        "INT64": 35,
+        "INT8": 35
+      },
+      "input_details": {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "int16",
+        "scale": 0.007782219909131527,
+        "zero_point": 0
+      },
+      "output_details": {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "int16",
+        "scale": 3.0517578125e-05,
+        "zero_point": 0
+      },
+      "avg_ms": 68.545,
+      "p50_ms": 60.386,
+      "p95_ms": 118.555,
+      "min_ms": 48.91,
+      "max_ms": 156.802,
+      "fps": 14.589,
+      "baseline_rss_mb": 628.371,
+      "peak_rss_mb": 630.039,
+      "peak_rss_increase_mb": 1.668,
+      "test_accuracy": 0.955556,
+      "correct": 258,
+      "total": 270,
+      "macro_f1": 0.954376,
+      "worst_class_recall": 0.733333,
+      "worst_recall_class": "inclusion",
+      "per_class_recall": {
+        "crazing": 1.0,
+        "inclusion": 0.733333,
+        "patches": 1.0,
+        "pitted_surface": 1.0,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      },
+      "agreement_vs_std_fp32_pct": 95.556,
+      "flips_vs_std_fp32": 12
+    }
+  ]
+}
