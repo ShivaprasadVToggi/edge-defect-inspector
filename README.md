@@ -89,7 +89,7 @@ The project is organized into five phases.
 | 1 | Requirements audit | Completed |
 | 2 | Dataset audit and preprocessing | Completed |
 | 3 | FP32 model development and evaluation | Completed (reported results) |
-| 4 | FP32 TFLite, FP16, and Dynamic-range INT8 conversion | Completed |
+| 4 | Model Quantization (TFLite FP32, FP16, Dynamic INT8, Full INT8, MV3Small-Min & INT16×8) | Completed |
 | 5 | Edge audit and application | Upcoming |
 
 ### Phase 1 --- Requirements Audit
@@ -319,6 +319,24 @@ Generated Phase 4 results:
 -   `results/int8_dynamic/int8_dynamic_misclassified.csv`
 -   `results/comparison/fp32_fp16_int8_dynamic.json`
 
+### Phase 4 --- Key Discoveries & Error Audit
+
+After evaluating standard `MobileNetV3Small` and `MobileNetV3Small(minimalistic=True)` (Howard et al., 2019 — `ReLU`, no Squeeze-and-Excitation gates, `441,000` backbone params) across all quantization tiers on the locked `test.csv` (`n = 270`, `num_threads=4`, 20 warmup runs):
+
+- **Pareto Champion (`MV3Small-Min — TFLite FP16`):** **`0.896 MB` (`4.20×` smaller than standard TFLite FP32)**, **`0.849 ms` avg / `0.811 ms` p50 (`1,178.2 FPS`)**, **`99.63%` test accuracy**, **`0.9963` Macro-F1**, and **`100.00%` prediction agreement (`0` flips)** vs standard `MV3Small — TFLite FP32`.
+- **Root-Cause Diagnosis of Full-INT8 Collapse:** Standard `MV3Small — Full INT8` collapsed to `55.93%` (`inclusion = 0%`, `rolled-in_scale = 0%`) and `108.101 ms` on CPU. Expanding calibration **8.4×** (150 → all 1,259 `train.csv` images) with `float32` I/O moved `val.csv` accuracy by only `+0.37 pp` (`56.30%` → `56.67%`), proving the collapse is structural to `HARD_SWISH` / SE blocks rather than calibration size. Strict `INT16×8` also failed conversion in TF 2.15 due to unsupported `HARD_SWISH` (`×18` ops).
+- **`117×` Full-INT8 Speedup (`minimalistic=True`):** Removing `HARD_SWISH` + SE gates dropped `Full INT8` CPU latency from **`108.101 ms` → `0.924 ms`** (executing on fast XNNPACK INT8 kernels) and lifted accuracy from `55.93%` → `72.96%` (`rolled-in_scale` recovered to `44.4%` on `test.csv` / `64.4%` on `val.csv`).
+- **Pure-Integer Winner (`MV3Small-Min — Strict INT16×8`, `0` `FLOAT32` tensors):** Removing `HARD_SWISH` unblocked strict `int16` I/O quantization in TF 2.15, achieving **`95.56%` test accuracy (`0.9544` Macro-F1)** at **`0.697 MB` (`5.40×` smaller than standard FP32)**, trading off `68.545 ms` desktop x86 latency where XNNPACK lacks fast `int16×8` kernels.
+- **Sample-Level Flip Reduction (`118 → 72 → 12 → 0` vs `MV3Small — TFLite FP32`):** Across `121 / 270` test images with ≥1 disagreement, flips fell monotonically from **`118`** (`Std Full INT8`) → **`72`** (`Min Full INT8`, `48` recovered) → **`12`** (`Min Strict INT16×8`, `61` additional recovered) → **`0`** (`Min TFLite FP16`).
+
+**Phase 4 Visual & Audit Artifacts**
+
+- [Pareto Trade-Off Plot (`pareto_latency_f1.png`)](results/comparison/pareto_latency_f1.png)
+- [2×2 Quantized Confusion Matrices (`cm_quantized_grid.png`)](results/comparison/cm_quantized_grid.png)
+- [Sample-Level Error & Recovery Audit Plot (`quantization_error_audit.png`)](results/comparison/quantization_error_audit.png)
+- [Disagreeing Samples Audit CSV (`quantization_error_audit.csv`)](results/comparison/quantization_error_audit.csv)
+- [Unified 9-Variant Benchmark (`all_variants_benchmark.csv` / `.json`)](results/comparison/all_variants_benchmark.csv)
+
 ### Phase 5 --- Edge Audit and Application (Upcoming)
 
 -   Compare FP32 and quantized model predictions.
@@ -469,23 +487,21 @@ write their reports and visualizations under `results/`.
 
 ## Benchmark Results
 
-Phase 4 FP32 TFLite, FP16 TFLite, and Dynamic-range INT8 TFLite CPU
-measurements are recorded below. Full-integer INT8 remains pending future
-work.
+Unified, apples-to-apples CPU benchmark across all **9 TFLite variants** on the locked `data/manifests/test.csv` (`n = 270`, `batch_size=1`, `num_threads=4`, 20 warmup runs, `time.perf_counter()` strictly around `interpreter.invoke()` on preloaded RAM tensors; reproduced via `python src/benchmark_all.py`).
 
-| Model variant | Size (MB) | Compression | CPU p50 (ms) | CPU p95 (ms) | Peak RAM (MB) | Macro-F1 | Worst-class recall |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| FP32 TFLite | 3.588 | Reference | 1.857 | 2.620 | 468.695 | 0.996296 | 0.977778 |
-| FP16 TFLite | 1.849 | 1.940539× | 1.805 | 2.448 | 472.902 | 0.996296 | 0.977778 |
-| Dynamic-range INT8 TFLite | 1.077 | 3.331034× | 36.241 | 72.782 | 463.781 | 0.996296 | 0.977778 |
-| Full Integer INT8 TFLite | --- | --- | --- | --- | --- | --- | --- |
+| Model variant | Size (MB / MiB) | Compression vs Std FP32 | Avg (ms) | CPU p50 (ms) | CPU p95 (ms) | FPS | Peak RSS (MiB)\* | Test Acc | Macro-F1 | Worst-class recall | Agree vs Std FP32 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| MV3Small — TFLite FP32 | 3.763 / 3.588 | 1.00× | 1.358 | 1.280 | 1.773 | 736.2 | 680.80 | 99.63% | 0.9963 | 97.78% (`inclusion`) | 100.00% (0) |
+| MV3Small — TFLite FP16 | 1.939 / 1.849 | 1.94× | 1.258 | 1.251 | 1.647 | 794.8 | 688.61 | 99.63% | 0.9963 | 97.78% (`inclusion`) | 100.00% (0) |
+| MV3Small — Dynamic INT8 | 1.130 / 1.077 | 3.33× | 71.295 | 67.540 | 109.942 | 14.0 | 682.90 | 99.63% | 0.9963 | 97.78% (`scratches`) | 99.26% (2) |
+| MV3Small — Full INT8 | 1.237 / 1.180 | 3.04× | 108.101 | 107.247 | 145.516 | 9.3 | 566.69 | 55.93% | 0.4651 | 0.00% (`inclusion`) | 56.30% (118) |
+| MV3Small-Min — TFLite FP32 | 1.735 / 1.654 | 2.17× | 0.865 | 0.818 | 1.148 | 1156.1 | 687.76 | 99.63% | 0.9963 | 97.78% (`inclusion`) | 100.00% (0) |
+| **MV3Small-Min — TFLite FP16** | **0.896 / 0.854** | **4.20×** | **0.849** | **0.811** | **1.068** | **1178.2** | 693.01 | **99.63%** | **0.9963** | **97.78% (`inclusion`)** | **100.00% (0)** |
+| MV3Small-Min — Dynamic INT8 | 0.553 / 0.527 | 6.80× | 40.919 | 40.689 | 75.102 | 24.4 | 692.73 | 98.89% | 0.9888 | 93.33% (`inclusion`) | 99.26% (2) |
+| MV3Small-Min — Full INT8 | 0.623 / 0.594 | 6.04× | 0.924 | 0.966 | 1.218 | 1082.2 | 577.03 | 72.96% | 0.6619 | 0.00% (`inclusion`) | 73.33% (72) |
+| MV3Small-Min — Strict INT16×8 | 0.697 / 0.665 | 5.40× | 68.545 | 60.386 | 118.555 | 14.6 | 630.04 | 95.56% | 0.9544 | 73.33% (`inclusion`) | 95.56% (12) |
 
-The FP32, FP16, and Dynamic-range INT8 classification metrics above are
-from independent TFLite evaluations on the locked 270-image test set.
-Dynamic-range INT8 quantizes weights to INT8 while activations remain
-floating-point for this graph; it is distinct from full-integer INT8,
-which requires activation/input integer quantization. The Phase 3 Keras
-FP32 reference is 99.63% accuracy and 0.9963 Macro-F1.
+*\*`Peak RSS` reflects the cumulative high-water mark of the single Python process running all 9 variants sequentially (including TensorFlow runtime and preloaded test tensors), not standalone per-model deployment RAM. Earlier independent per-model RSS runs (463.78–472.90 MB) remain preserved under `results/fp32/`, `results/fp16/`, and `results/int8_dynamic/`.*
 
 ## Team
 
@@ -498,13 +514,8 @@ FP32 reference is 99.63% accuracy and 0.9963 Macro-F1.
 
 ## Current Project Status
 
-**Completed:** Requirements audit, dataset audit and preprocessing, FP32
-model development/evaluation, FP32 TFLite export, FP16 TFLite conversion,
-independent FP32/FP16 evaluation, Dynamic-range INT8 conversion/evaluation,
-and CPU benchmarking.
+**Completed:** Requirements audit (Phase 1), dataset audit and preprocessing (Phase 2), FP32 model development and Grad-CAM audits (Phase 3), and full TFLite quantization, INT8 recovery experiments, unified 9-variant CPU benchmarking, Pareto plotting, and error auditing (Phase 4).
 
-**Current best recorded model:** Two-phase MobileNetV3Small with 99.63%
-test accuracy and 0.9963 Macro-F1 on the locked 270-image test set.
+**Current best recorded model (Pareto champion):** `MV3Small-Min — TFLite FP16` (`0.896 MB`, `4.20×` smaller than standard FP32, `0.849 ms` avg CPU latency, `99.63%` test accuracy, `0.9963` Macro-F1, `0` prediction flips vs FP32). Best pure-integer variant: `MV3Small-Min — Strict INT16×8` (`0.697 MB`, `5.40×` smaller, `0` `FLOAT32` tensors, `95.56%` test accuracy).
 
-**Next milestone:** Phase 5 --- edge audit and application work, and
-future full-integer INT8 variant.
+**Next milestone:** Phase 5 --- interactive side-by-side Gradio inspection application.
