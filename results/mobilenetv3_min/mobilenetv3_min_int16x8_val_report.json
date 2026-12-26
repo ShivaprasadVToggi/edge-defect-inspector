@@ -1,0 +1,112 @@
+{
+  "success": true,
+  "quantization_type": "Strict INT16x8 (16-bit integer activations, 8-bit weights)",
+  "architecture": "MobileNetV3Small (minimalistic=True, ReLU, no SE)",
+  "io_mode": "int16_io",
+  "int16_io_error": null,
+  "source_saved_model": "models/mobilenetv3_min_fp32_savedmodel",
+  "output_model": "models/mobilenetv3_min_int16x8.tflite",
+  "calibration_manifest": "data/manifests/calibration.csv",
+  "calibration_samples": 150,
+  "evaluation_split": "data/manifests/val.csv (test.csv remains locked)",
+  "tensorflow_version": "2.15.0",
+  "python_version": "3.11.16",
+  "settings": {
+    "optimizations": [
+      "Optimize.DEFAULT"
+    ],
+    "supported_ops": [
+      "EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8"
+    ],
+    "float_op_fallback": false,
+    "representative_dataset": true,
+    "inference_input_type": "tf.int16",
+    "inference_output_type": "tf.int16"
+  },
+  "size_bytes": 697296,
+  "size_mb": 0.697,
+  "size_mib": 0.665,
+  "min_fp32_tflite_size_bytes": 1734548,
+  "compression_ratio_vs_min_fp32": 2.487535,
+  "size_reduction_percent_vs_min_fp32": 59.8,
+  "std_fp32_tflite_size_bytes": 3762736,
+  "compression_ratio_vs_std_fp32": 5.396182,
+  "size_reduction_percent_vs_std_fp32": 81.468,
+  "flatbuffer_verification": {
+    "tensor_counts": {
+      "INT16": 52,
+      "INT32": 2,
+      "INT64": 35,
+      "INT8": 35
+    },
+    "constant_counts": {
+      "INT16": 2,
+      "INT32": 2,
+      "INT64": 35,
+      "INT8": 35
+    },
+    "operator_counts": {
+      "ADD": 7,
+      "CONV_2D": 23,
+      "DEPTHWISE_CONV_2D": 11,
+      "FULLY_CONNECTED": 1,
+      "MEAN": 1,
+      "MUL": 1,
+      "PAD": 4,
+      "SOFTMAX": 1
+    },
+    "float32_tensor_count": 0,
+    "int8_tensor_count": 35,
+    "int32_tensor_count": 2
+  },
+  "val_evaluation": {
+    "manifest": "data/manifests/val.csv",
+    "num_samples": 270,
+    "correct": 259,
+    "val_accuracy": 0.959259,
+    "per_class_recall": {
+      "crazing": 0.955556,
+      "inclusion": 0.8,
+      "patches": 1.0,
+      "pitted_surface": 1.0,
+      "rolled-in_scale": 1.0,
+      "scratches": 1.0
+    },
+    "worst_class_recall": 0.8,
+    "worst_recall_class": "inclusion",
+    "predicted_class_distribution": {
+      "crazing": 43,
+      "inclusion": 36,
+      "patches": 46,
+      "pitted_surface": 55,
+      "rolled-in_scale": 45,
+      "scratches": 45
+    },
+    "input_details": [
+      {
+        "name": "serving_default_input_rgb_0_255:0",
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "int16",
+        "scale": 0.007782219909131527,
+        "zero_point": 0
+      }
+    ],
+    "output_details": [
+      {
+        "name": "StatefulPartitionedCall:0",
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "int16",
+        "scale": 3.0517578125e-05,
+        "zero_point": 0
+      }
+    ]
+  }
+}
