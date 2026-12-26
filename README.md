@@ -1,291 +1,416 @@
 # Edge-Ready Industrial Surface Defect Inspection Pipeline
 
-**Fine-Tuning and INT8 Quantization Benchmarking using MobileNetV3 and TensorFlow Lite**
+**FP32 Model Development, TensorFlow Lite Quantization, and Edge
+Benchmarking**
 
-An edge-ready computer vision pipeline for automated steel surface defect inspection. This project focuses on developing lightweight deep learning models and evaluating their performance on CPU-constrained devices through model quantization, latency benchmarking, and explainable AI.
+An edge-oriented computer vision pipeline for automated steel surface
+defect inspection using the **NEU Surface Defect Database**. The project
+develops and evaluates a lightweight classifier, then targets efficient
+offline inference through TensorFlow Lite quantization and CPU
+benchmarking.
 
-## Project Overview
+The main objective is to balance classification quality with model size,
+inference latency, memory usage, and per-class recall.
 
-Manual steel surface inspection can be time-consuming and prone to human error. Cloud-based AI solutions introduce network latency, recurring costs, and data privacy concerns.
+------------------------------------------------------------------------
 
-This project aims to build an efficient, offline-capable inspection system that identifies steel surface defects while balancing classification accuracy, model size, CPU inference latency, and per-class recall.
+## Project at a Glance
+
+-   **Task:** Six-class steel surface defect classification.
+-   **Dataset:** NEU Surface Defect Database.
+-   **Input:** RGB images resized to 224 × 224.
+-   **Baseline:** Three-layer CNN.
+-   **Transfer-learning model:** MobileNetV3Small, trained in two
+    phases.
+-   **Current best FP32 result:** 99.63% test accuracy and 0.9963
+    Macro-F1 on the locked 270-image test set.
+-   **Deployment direction:** TensorFlow Lite, CPU inference, and an
+    interactive inspection application.
 
 ## Dataset
 
-**NEU Surface Defect Database**
+**Source:** [NEU Surface Defect Database on
+Kaggle](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database)
 
-Dataset source: [NEU Surface Defect Database – Kaggle](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database)
+The dataset contains six defect categories:
 
-The dataset contains six categories of steel surface defects:
+1.  Crazing
+2.  Inclusion
+3.  Patches
+4.  Pitted surface
+5.  Rolled-in scale
+6.  Scratches
 
-1. Crazing
-2. Inclusion
-3. Patches
-4. Pitted Surface
-5. Rolled-in Scale
-6. Scratches
+The original dataset contains 1,800 images (300 per class). A global MD5
+duplicate audit identified one exact duplicate, `patches_105.jpg`,
+leaving 1,799 unique images.
 
-The original dataset contains 1,800 images, with 300 images per class.
+### Audited dataset split
 
-## Project Objectives
+  ------------------------------------------------------------------------
+  Partition                                   Images Notes
+  --------------------- ---------------------------- ---------------------
+  Train                                        1,259 Used for model
+                                                     training
 
-- Audit and preprocess the complete NEU dataset while preventing data leakage.
-- Develop a 3-layer CNN baseline model.
-- Implement two-phase MobileNetV3 transfer learning and fine-tuning.
-- Generate Grad-CAM heatmaps for model explainability.
-- Convert trained models into FP32, FP16, Dynamic INT8, and Full Integer INT8 formats.
-- Benchmark model size, CPU latency, RAM usage, and per-class recall.
-- Build an interactive application for side-by-side FP32 and INT8 inspection.
+  Validation                                     270 Used for model
+                                                     selection and
+                                                     monitoring
+
+  Test                                           270 Locked final
+                                                     evaluation set
+
+  Calibration                                    150 25 per class; subset
+                                                     of train, not an
+                                                     additional partition
+
+  **Unique dataset**                       **1,799** Train + validation +
+                                                     test
+  ------------------------------------------------------------------------
+
+The calibration set is drawn only from the training partition and is
+intended for post-training quantization calibration.
+
+### Preprocessing
+
+-   Decode source images and convert them to three-channel RGB.
+-   Resize to 224 × 224 pixels.
+-   Store processed images as uint8 PNG files.
+-   Preserve the pixel range \[0, 255\]; model-specific preprocessing is
+    applied in the model pipeline.
+-   Create deterministic, stratified manifests.
+-   Use MD5 hashes for exact duplicate identification.
+
+The tracked manifests are in `data/manifests/`. The raw and processed
+image files are intentionally excluded from GitHub; see [Dataset
+Setup](#dataset-setup).
+
+### Dataset audit artifacts
+
+-   [Dataset audit report](data/reports/dataset_audit_report.json)
+-   [Duplicate report](data/reports/duplicate_report.csv)
+-   [Class distribution](data/reports/class_distribution.png)
 
 ## Implementation Workflow
 
-The project follows five lifecycle phases.
+The project is organized into five phases.
 
-| Phase | Description | Status |
-|---|---|---|
-| Phase 1 | Requirements Audit | Completed |
-| Phase 2 | Data Audit and Preprocessing | Completed |
-| Phase 3 | FP32 Model Development | Completed |
-| Phase 4 | Model Quantization | Upcoming |
-| Phase 5 | Audit and Application | Upcoming |
+  -----------------------------------------------------------------------
+  Phase                   Work                    Status
+  ----------------------- ----------------------- -----------------------
+  1                       Requirements audit      Completed
 
-### Phase 1 – Requirements Audit
+  2                       Dataset audit and       Completed
+                          preprocessing           
 
-- Define edge deployment requirements.
-- Identify model size, CPU latency, and per-class recall as evaluation targets.
-- Establish leakage-prevention rules before dataset splitting.
+  3                       FP32 model development  Completed (reported
+                          and evaluation          results)
 
-### Phase 2 – Data Audit and Preprocessing
+  4                       TFLite model conversion Upcoming
+                          and quantization        
 
-The complete dataset was audited using both the training and validation image directories.
+  5                       Edge audit and          Upcoming
+                          application             
+  -----------------------------------------------------------------------
 
-Implemented operations:
+### Phase 1 --- Requirements Audit
 
-- Scan and audit all 1,800 original images.
-- Perform MD5-based duplicate detection across the complete dataset.
-- Identify and exclude exact duplicate images.
-- Convert grayscale images into three-channel RGB.
-- Resize images to 224 × 224 pixels.
-- Preserve the pixel range of [0, 255] using uint8 representation.
-- Generate deterministic stratified 70/15/15 train, validation, and test splits.
-- Generate a 150-image calibration set exclusively from the training partition.
+-   Define the classification task and edge-deployment objectives.
+-   Establish model size, CPU latency, memory use, and per-class recall
+    as evaluation targets.
+-   Define dataset split and test-set isolation requirements before
+    model development.
 
-**Verified Dataset Statistics**
+### Phase 2 --- Data Audit and Preprocessing
 
-| Metric | Count |
-|---|---:|
-| Original images audited | 1,800 |
-| Exact duplicates removed | 1 |
-| Unique images retained | 1,799 |
-| Training images | 1,259 |
-| Validation images | 270 |
-| Testing images | 270 |
-| Calibration images | 150 |
+-   Audit all 1,800 source images across the original train and
+    validation directories.
+-   Detect and exclude one exact duplicate using MD5.
+-   Generate deterministic stratified train, validation, and test
+    manifests.
+-   Create a 150-image calibration subset from training only.
+-   Convert images to RGB and resize to 224 × 224.
+-   Save manifests and audit artifacts under `data/`.
 
-**Class Distribution**
+### Phase 3 --- FP32 Model Development
 
-Each of the six classes originally contained 300 images. One exact duplicate (`patches_105.jpg`) was identified and excluded.
+The training and evaluation implementation is organized as follows:
 
-The resulting dataset contains 1,799 unique images.
+  -----------------------------------------------------------------------
+  File                                Responsibility
+  ----------------------------------- -----------------------------------
+  `src/dataset.py`                    Manifest-driven TensorFlow input
+                                      pipeline and split-integrity checks
 
-The calibration set contains 25 images per class and is selected exclusively from the training partition. It is a subset of training and is not counted as an additional split.
+  `src/train.py`                      Three-layer CNN baseline and
+                                      two-phase MobileNetV3Small training
 
-**Preprocessing and Validation**
+  `src/evaluate_fp32.py`              Locked test-set evaluation,
+                                      confusion matrices, metrics, and
+                                      misclassification CSV
 
-- All retained images were converted to RGB.
-- All processed images were resized to 224 × 224 pixels.
-- Images were stored as uint8 PNG files.
-- MD5 hashes were used for exact duplicate identification.
-- Train, validation, and test splits were verified for disjointness.
-- Calibration subset membership was verified.
-- Manifest schemas and processed image availability were checked.
+  `src/gradcam.py`                    Grad-CAM visual audits for selected
+                                      test samples and errors
+  -----------------------------------------------------------------------
 
-All seven reported automated validation checks passed.
+Training uses the training and validation partitions. The final
+evaluation script evaluates the saved FP32 models against
+`data/manifests/test.csv`.
 
-The updated manifests, duplicate report, audit report, and class distribution visualization were synchronized with the GitHub repository.
+#### FP32 test-set results
 
-### Phase 3 – FP32 Model Development
+Results recorded in `results/fp32_eval_report.json` on the 270-image
+locked test manifest:
 
-Completed implementation:
+  ------------------------------------------------------------------------------------
+  Model                 Test accuracy       Macro-F1 Worst-class recall         Errors
+  -------------------- -------------- -------------- ------------------ --------------
+  Baseline 3-layer CNN         90.37%         0.9020             73.33%             26
+                            (244/270)                  (pitted_surface) 
 
-- TensorFlow `tf.data` input pipeline (`src/dataset.py`) reading strictly from `data/manifests/*.csv`.
-- 3-layer CNN baseline (no BatchNorm) and two-phase `MobileNetV3Small` FP32 fine-tuning (`src/train.py`, keeping all 34 backbone BatchNorm layers frozen during Phase 2).
-- Locked `test.csv` evaluation and confusion matrices (`src/evaluate_fp32.py`).
-- Grad-CAM explainability audits for correct samples and failed predictions (`src/gradcam.py`).
+  **MobileNetV3Small         **99.63%     **0.9963**           **97.78%          **1**
+  (two-phase)**           (269/270)**                     (inclusion)** 
+  ------------------------------------------------------------------------------------
 
-**Phase 3 (`FP32` Test Set) Results (`test.csv`, n = 270)**
+The single recorded MobileNetV3Small error is `inclusion_283.jpg`,
+classified as `scratches` with 90.6% predicted-class confidence.
 
-| Model (`FP32`) | Test Accuracy | Macro-F1 | Worst-Class Recall | Errors |
-| :--- | :---: | :---: | :---: | :---: |
-| Baseline 3-Layer CNN | `90.37%` (244/270) | `0.9020` | `73.33%` (`pitted_surface`) | 26 |
-| `MobileNetV3Small` (2-Phase) | **`99.63%`** (269/270) | **`0.9963`** | **`97.78%`** (`inclusion`) | 1 (`inclusion_283.jpg` → `scratches`, 90.6%) |
+**Evaluation artifacts**
 
-### Phase 4 – Model Quantization
+-   [FP32 evaluation report](results/fp32_eval_report.json)
+-   [Misclassified test samples](results/fp32_misclassified.csv)
+-   [Baseline CNN confusion
+    matrix](results/baseline_cnn_confusion_matrix.png)
+-   [MobileNetV3Small confusion
+    matrix](results/mobilenetv3_fp32_confusion_matrix.png)
+-   [Baseline CNN training curves](results/baseline_cnn_curves.png)
+-   [MobileNetV3Small training curves](results/mobilenetv3_curves.png)
+-   [Grad-CAM sample audit --- 12 test
+    images](results/gradcam_fp32_samples.png)
+-   [Grad-CAM error audit](results/gradcam_fp32_errors.png)
+-   [Training history and configuration
+    summary](results/training_history.json)
+
+> **Reproducibility note:** The metrics above are the values recorded in
+> the committed evaluation report. The test set should remain reserved
+> for final evaluation; do not use it for model selection or tuning.
+> Model checkpoints are generated locally by the training script and are
+> not currently tracked in this repository because model artifacts are
+> excluded by `.gitignore`.
+
+### Phase 4 --- Model Quantization (Upcoming)
 
 Planned model variants:
 
-- FP32
-- FP16
-- Dynamic INT8
-- Full Integer INT8
+-   FP32 reference model
+-   FP16 TFLite
+-   Dynamic-range INT8 TFLite
+-   Full-integer INT8 TFLite
 
-The quantization process will use the calibration dataset from the training partition and explicit scale/zero-point mapping for integer input and output tensors.
+The 150-image calibration manifest is reserved for quantization
+calibration. It is a subset of training data and must not include
+validation or test images.
 
-### Phase 5 – Audit and Application
+The quantized variants will be compared against the FP32 reference for:
 
-- Compare FP32 and Full INT8 predictions.
-- Inspect sample-level failure cases.
-- Measure CPU inference latency and RAM usage.
-- Generate per-class performance and benchmark reports.
-- Develop a unified inference interface.
-- Build a two-tab Streamlit or Gradio application.
+-   Model file size and compression ratio
+-   CPU inference latency (including p50 and p95)
+-   Peak RAM usage
+-   Accuracy and Macro-F1
+-   Per-class precision and recall
+-   Prediction changes and failure cases
+
+### Phase 5 --- Edge Audit and Application (Upcoming)
+
+-   Compare FP32 and quantized model predictions.
+-   Audit samples whose predictions change after quantization.
+-   Measure CPU latency and memory usage on a documented test
+    environment.
+-   Generate a benchmark report.
+-   Build an interactive application for image upload, defect
+    prediction, and model comparison (planned with Streamlit or Gradio).
 
 ## Repository Structure
 
-```text
+The following reflects the files currently tracked in the repository.
+Raw and processed image directories and locally generated model
+checkpoints are not committed.
+
+``` text
 edge-defect-inspector/
-│
 ├── data/
-│   ├── raw/                  # Original dataset (not tracked)
-│   ├── processed/            # Preprocessed images (not tracked)
-│   │
 │   ├── manifests/
 │   │   ├── train.csv
 │   │   ├── val.csv
 │   │   ├── test.csv
 │   │   └── calibration.csv
-│   │
 │   └── reports/
 │       ├── dataset_audit_report.json
 │       ├── duplicate_report.csv
 │       └── class_distribution.png
-│
 ├── notebooks/
-│   └── 01_data_audit_preprocessing.ipynb   # (planned / Colab)
-│
+│   └── 01_data_audit_preprocessing (1).ipynb
 ├── src/
-│   └── data_split.py
-│
-├── models/                   # Saved Keras / SavedModel / TFLite artifacts (not tracked)
-├── results/                  # Benchmark CSVs, plots, and evaluation reports
-├── app/                      # Side-by-side Streamlit comparison app
+│   ├── data_split.py
+│   ├── dataset.py
+│   ├── train.py
+│   ├── evaluate_fp32.py
+│   └── gradcam.py
+├── results/
+│   ├── training_history.json
+│   ├── fp32_eval_report.json
+│   ├── fp32_misclassified.csv
+│   ├── baseline_cnn_confusion_matrix.png
+│   ├── mobilenetv3_fp32_confusion_matrix.png
+│   ├── baseline_cnn_curves.png
+│   ├── mobilenetv3_curves.png
+│   ├── gradcam_fp32_samples.png
+│   └── gradcam_fp32_errors.png
+├── app/                         # Application implementation planned
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
-
-Additional model development, quantization, benchmarking, and application modules will be added as their respective phases are implemented.
 
 ## Environment Setup
 
-> **Python Requirement:** Use **Python 3.10 or 3.11**. This project pins `tensorflow==2.15.0` and `numpy<2.0` for TensorFlow Lite stability, which are incompatible with Python 3.12+.
+**Recommended Python:** 3.10 or 3.11. The dependency file pins
+TensorFlow 2.15.0 and requires NumPy below 2.0.
 
-1. **Clone the repository**
+1.  Clone the repository:
 
-   ```bash
-   git clone https://github.com/ShivaprasadVToggi/edge-defect-inspector.git
-   cd edge-defect-inspector
-   ```
+    ``` bash
+    git clone https://github.com/ShivaprasadVToggi/edge-defect-inspector.git
+    cd edge-defect-inspector
+    ```
 
-2. **Create a virtual environment (`.venv`)**
+2.  Create and activate a virtual environment:
 
-   - Using standard Python 3.10/3.11:
-     ```bash
-     python -m venv .venv
-     ```
-   - Or using `uv` (recommended if Python 3.12+ is your system default):
-     ```bash
-     uv python install 3.11
-     uv venv --python 3.11 --seed .venv
-     ```
+    **Windows PowerShell**
 
-3. **Activate the virtual environment**
+    ``` powershell
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    ```
 
-   - **Windows (PowerShell):**
-     ```powershell
-     .\.venv\Scripts\Activate.ps1
-     ```
-   - **macOS / Linux:**
-     ```bash
-     source .venv/bin/activate
-     ```
+    **macOS / Linux**
 
-4. **Install dependencies**
+    ``` bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
 
-   ```bash
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
+3.  Install dependencies:
+
+    ``` bash
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+    ```
 
 ## Dataset Setup
 
-The original and processed image files are intentionally excluded from GitHub to keep the repository lightweight.
+The raw and processed image files are excluded from GitHub to keep the
+repository lightweight. The CSV manifests are tracked, but the image
+files referenced by those manifests must be available locally.
 
-To reproduce the preprocessing pipeline:
+1.  Download the [NEU Surface Defect
+    Database](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database).
+2.  Extract it into `data/raw/NEU-DET/`, preserving the expected
+    `train/images/` and `validation/images/` class-folder structure.
+3.  Generate or obtain the processed images under `data/processed/`
+    using the Phase 2 preprocessing workflow.
+4.  Confirm that the paths referenced in the manifests exist before
+    training or evaluation.
 
-1. Download the NEU Surface Defect Database from Kaggle.
-2. Place the extracted dataset in `data/raw/NEU-DET/`, preserving the `train/images` and `validation/images` directory structure.
-3. Open `notebooks/01_data_audit_preprocessing.ipynb` in Google Colab.
-4. Execute the notebook to audit, deduplicate, split, and preprocess the complete dataset.
-5. Verify the generated manifests and audit reports.
+The manifest files contain source paths, class labels, class IDs,
+processed paths, and MD5 hashes. They do not contain the image bytes.
 
-The CSV manifests retain the original and processed relative file paths, class labels, class IDs, and MD5 hashes.
+## Running the Phase 3 Pipeline
 
-**Important:** Processed images must be generated locally or in Colab before running the model training pipeline. The CSV manifests do not contain the image files themselves.
+Run commands from the repository root after installing dependencies and
+making the dataset available.
+
+**Train the baseline CNN and MobileNetV3Small:**
+
+``` bash
+python -m src.train
+```
+
+**Evaluate the saved FP32 checkpoints on the locked test manifest:**
+
+``` bash
+python -m src.evaluate_fp32
+```
+
+**Generate Grad-CAM visual audits:**
+
+``` bash
+python -m src.gradcam
+```
+
+The training script writes model checkpoints under `models/` and
+training metadata under `results/`. The evaluation and Grad-CAM scripts
+write their reports and visualizations under `results/`.
 
 ## Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python 3.10 / 3.11 |
-| Deep Learning | TensorFlow 2.15, Keras |
-| Model Architecture | CNN, MobileNetV3 |
-| Edge Optimization | TensorFlow Lite |
-| Image Processing | OpenCV, NumPy, Pillow |
-| Evaluation | scikit-learn |
-| Explainable AI | Grad-CAM |
-| Benchmarking | perf_counter, psutil |
-| Development | Google Colab, Git, GitHub |
-| Application | Streamlit / Gradio |
+  Area                     Technologies
+  ------------------------ ------------------------------
+  Language                 Python
+  Deep learning            TensorFlow 2.15, Keras
+  Architectures            Custom CNN, MobileNetV3Small
+  Data pipeline            TensorFlow `tf.data`, Pandas
+  Image processing         OpenCV, Pillow, NumPy
+  Evaluation               scikit-learn
+  Explainability           Grad-CAM
+  Edge deployment target   TensorFlow Lite
+  Benchmarking             `time.perf_counter`, psutil
+  Development              Google Colab, Git, GitHub
+  Planned application      Streamlit or Gradio
 
-## Evaluation Metrics
+## Benchmark Results
 
-The final pipeline will be evaluated using:
+CPU benchmark results will be added after Phase 4 and Phase 5
+experiments. No latency, RAM, or quantized model-size values are claimed
+yet.
 
-- Classification accuracy and macro F1-score.
-- Per-class precision, recall, and F1-score.
-- Model size and compression ratio.
-- CPU inference latency.
-- Peak RAM usage.
-- FP32 versus INT8 performance differences.
-- Sample-level failure analysis and Grad-CAM visualizations.
+  ------------------------------------------------------------------------------------------
+  Model       Size (MB)   Compression   CPU p50   CPU p95  Peak RAM   Macro-F1   Worst-class
+  variant                                  (ms)      (ms)      (MB)                   recall
+  ----------- --------- ------------- --------- --------- --------- ---------- -------------
+  FP32              ---           ---       ---       ---       ---   0.9963\*      0.9778\*
+  reference                                                                    
 
-All benchmark values will be reported from actual experimental runs.
+  FP16 TFLite       ---           ---       ---       ---       ---        ---           ---
 
-### Benchmark Results
+  Dynamic           ---           ---       ---       ---       ---        ---           ---
+  INT8 TFLite                                                                  
 
-`[Pending CPU benchmark runs]`
+  Full              ---           ---       ---       ---       ---        ---           ---
+  Integer                                                                      
+  INT8 TFLite                                                                  
+  ------------------------------------------------------------------------------------------
 
-| Model Variant | Size (MB) | Compression | CPU p50 Latency (ms) | p95 Latency (ms) | Peak RAM (MB) | Macro-F1 | Worst-Class Recall |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| FP32 (Keras / TFLite) | — | — | — | — | — | — | — |
-| FP16 (TFLite) | — | — | — | — | — | — | — |
-| Dynamic INT8 (TFLite) | — | — | — | — | — | — | — |
-| Full Integer INT8 (TFLite) | — | — | — | — | — | — | — |
+`* FP32 classification metrics are from the recorded 270-image test evaluation. CPU performance measurements are pending.`
 
 ## Team
 
 **B.Tech Major Project**
 
-- Kirthi J C
-- Shivaprasad V Toggi
-- Shreya Bilagi
-- Sushmitha
+-   Kirthi J C
+-   Shivaprasad V Toggi
+-   Shreya Bilagi
+-   Sushmitha
 
-## Project Status
+## Current Project Status
 
-**Current milestone:** Requirements Audit, Data Audit, and Phase 3 FP32 Model Development completed.
+**Completed:** Requirements audit, dataset audit and preprocessing, and
+FP32 model development/evaluation (as recorded in the repository
+artifacts).
 
-The complete 1,800-image dataset has been audited (1,799 unique images after deduplication), and both the Baseline CNN (`90.37%` test accuracy) and two-phase `MobileNetV3Small` FP32 (`99.63%` test accuracy, `0.9963` Macro-F1) models have been trained, evaluated on locked `test.csv`, and audited with Grad-CAM.
+**Current best recorded model:** Two-phase MobileNetV3Small with 99.63%
+test accuracy and 0.9963 Macro-F1 on the locked 270-image test set.
 
-**Next milestone:** Phase 4 – TFLite Model Quantization (FP32, FP16, Dynamic INT8, Full Integer INT8) and CPU benchmarking.
+**Next milestone:** Phase 4 --- convert the FP32 reference model to
+TensorFlow Lite formats, perform FP16 and INT8 quantization, and
+benchmark the resulting models on CPU.
