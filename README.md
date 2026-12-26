@@ -90,7 +90,7 @@ The project is organized into five phases.
 | 2 | Dataset audit and preprocessing | Completed |
 | 3 | FP32 model development and evaluation | Completed (reported results) |
 | 4 | Model Quantization (TFLite FP32, FP16, Dynamic INT8, Full INT8, MV3Small-Min & INT16×8) | Completed |
-| 5 | Edge audit and application | Upcoming |
+| 5 | Edge audit and application | Completed |
 
 ### Phase 1 --- Requirements Audit
 
@@ -337,15 +337,25 @@ After evaluating standard `MobileNetV3Small` and `MobileNetV3Small(minimalistic=
 - [Disagreeing Samples Audit CSV (`quantization_error_audit.csv`)](results/comparison/quantization_error_audit.csv)
 - [Unified 9-Variant Benchmark (`all_variants_benchmark.csv` / `.json`)](results/comparison/all_variants_benchmark.csv)
 
-### Phase 5 --- Edge Audit and Application (Upcoming)
+### Phase 5 --- Edge Audit and Application (Completed)
 
--   Compare FP32 and quantized model predictions.
--   Audit samples whose predictions change after quantization.
--   Measure CPU latency and memory usage on a documented test
-    environment.
--   Generate a benchmark report.
--   Build an interactive application for image upload, defect
-    prediction, and model comparison (planned with Streamlit or Gradio).
+-   Compared FP32 and all quantized variants on the locked 270-image test manifest with per-sample disagreement auditing (`118 → 72 → 12 → 0` flips).
+-   Generated Pareto latency/Macro-F1, 2×2 confusion-matrix, and sample-level failure/recovery plots under `results/comparison/`.
+-   Built the unified, cached TFLite inference & Grad-CAM wrapper (`src/infer.py`) with dynamic affine `int8` / `int16` / `float32` scaling and pure `interpreter.invoke()` timing.
+-   Built and end-to-end tested the Minimalist Bento Grid two-tab **Gradio** (`>=4.0.0`, tested on `6.34.0`) application (`app/app.py`).
+
+#### Live Gradio Demo (`app/app.py`)
+
+Run from the repository root after activating `.venv` and extracting the `models/` artifacts from the `v1.0-complete` GitHub Release:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.app
+```
+
+*(With `.venv` already activated, `python -m app.app` or `python app/app.py` also works.)* Then open `http://127.0.0.1:7860`.
+
+-   **Tab 1 — Live Side-by-Side Defect Inspector:** Upload any steel surface image (or click one of **7 preloaded `test.csv` examples** covering all 6 defect classes plus `inclusion_283.jpg` and `rolled-in_scale_10.jpg`), select any pair from all **9 `.tflite` variants**, toggle `Grad-CAM` overlays, and inspect live **Prediction Agreement**, **Size Compression (`×`)**, **CPU Speedup (`×`)**, per-class probabilities, and `I/O` dtypes.
+-   **Tab 2 — Benchmarks & Quantization Audit:** KPI highlight strip, searchable 9-variant CPU benchmark table (`results/comparison/all_variants_benchmark.csv`), Pareto trade-off frontier plot, 2×2 quantized confusion matrices, sample-level error & recovery audit gallery, and FP32 `Grad-CAM` grid.
 
 ## Repository Structure
 
@@ -372,7 +382,18 @@ edge-defect-inspector/
 │   ├── dataset.py
 │   ├── train.py
 │   ├── evaluate_fp32.py
-│   └── gradcam.py
+│   ├── gradcam.py
+│   ├── export_tflite_fp32.py
+│   ├── quantize_fp16.py
+│   ├── quantize_int8_dynamic.py
+│   ├── quantize_int8_full.py
+│   ├── quantize_int8_recovery.py
+│   ├── train_and_quantize_mv3_min.py
+│   ├── quantize_mv3_min_int16x8.py
+│   ├── benchmark_tflite.py
+│   ├── benchmark_all.py
+│   ├── audit_quantization.py
+│   └── infer.py
 ├── results/
 │   ├── training_history.json
 │   ├── fp32_eval_report.json
@@ -382,8 +403,19 @@ edge-defect-inspector/
 │   ├── baseline_cnn_curves.png
 │   ├── mobilenetv3_curves.png
 │   ├── gradcam_fp32_samples.png
-│   └── gradcam_fp32_errors.png
-├── app/                         # Application implementation planned
+│   ├── gradcam_fp32_errors.png
+│   ├── int8_full/
+│   ├── mobilenetv3_min/
+│   └── comparison/
+│       ├── all_variants_benchmark.csv
+│       ├── all_variants_benchmark.json
+│       ├── all_variants_predictions.csv
+│       ├── pareto_latency_f1.png
+│       ├── cm_quantized_grid.png
+│       ├── quantization_error_audit.csv
+│       └── quantization_error_audit.png
+├── app/
+│   └── app.py                   # Two-tab Minimalist Bento Grid Gradio UI
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -483,7 +515,7 @@ write their reports and visualizations under `results/`.
 | Edge deployment target | TensorFlow Lite |
 | Benchmarking | `time.perf_counter`, psutil |
 | Development | Google Colab, Git, GitHub |
-| Planned application | Streamlit or Gradio |
+| Application | Gradio (`>=4.0.0`, tested on `6.34.0`) |
 
 ## Benchmark Results
 
@@ -514,8 +546,8 @@ Unified, apples-to-apples CPU benchmark across all **9 TFLite variants** on the 
 
 ## Current Project Status
 
-**Completed:** Requirements audit (Phase 1), dataset audit and preprocessing (Phase 2), FP32 model development and Grad-CAM audits (Phase 3), and full TFLite quantization, INT8 recovery experiments, unified 9-variant CPU benchmarking, Pareto plotting, and error auditing (Phase 4).
+**Completed:** **All 5 Phases Completed** — Requirements audit (Phase 1), dataset audit and preprocessing (Phase 2), FP32 model development and Grad-CAM audits (Phase 3), full TFLite quantization, INT8 recovery experiments, unified 9-variant CPU benchmarking, Pareto plotting, and error auditing (Phase 4), and unified inference wrapper + live two-tab Gradio inspection application (Phase 5).
 
-**Current best recorded model (Pareto champion):** `MV3Small-Min — TFLite FP16` (`0.896 MB`, `4.20×` smaller than standard FP32, `0.849 ms` avg CPU latency, `99.63%` test accuracy, `0.9963` Macro-F1, `0` prediction flips vs FP32). Best pure-integer variant: `MV3Small-Min — Strict INT16×8` (`0.697 MB`, `5.40×` smaller, `0` `FLOAT32` tensors, `95.56%` test accuracy).
+**Current best recorded model (Pareto champion):** `MV3Small-Min — TFLite FP16` (`0.896 MB`, `4.20×` smaller than standard FP32, `0.849 ms` avg CPU latency, `1,178.2 FPS`, `99.63%` test accuracy, `0.9963` Macro-F1, `0` prediction flips vs FP32). Best pure-integer variant: `MV3Small-Min — Strict INT16×8` (`0.697 MB`, `5.40×` smaller, `0` `FLOAT32` tensors, `95.56%` test accuracy).
 
-**Next milestone:** Phase 5 --- interactive side-by-side Gradio inspection application.
+**Release:** Extract `models_v1.0.zip` from the `v1.0-complete` GitHub Release into the repo root to run the live demo immediately via `.\.venv\Scripts\python.exe -m app.app`.
