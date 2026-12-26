@@ -1,0 +1,127 @@
+{
+  "model_type": "TFLite Dynamic-range INT8",
+  "model_path": "D:\\SIC\\model-artifacts\\int8_dynamic\\mobilenetv3_int8_dynamic.tflite",
+  "test_manifest": "data/manifests/test.csv",
+  "num_test_samples": 270,
+  "class_names": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "input_tensor": {
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "output_tensor": {
+    "shape": [
+      1,
+      6
+    ],
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "accuracy": 0.9962962962962963,
+  "macro_precision": 0.9963768115942028,
+  "macro_recall": 0.9962962962962963,
+  "macro_f1": 0.9962958389924682,
+  "worst_class_recall": 0.9777777777777777,
+  "worst_recall_class": "scratches",
+  "per_class": {
+    "crazing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "inclusion": {
+      "precision": 0.9782608695652174,
+      "recall": 1.0,
+      "f1": 0.989010989010989,
+      "support": 45
+    },
+    "patches": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "pitted_surface": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "rolled-in_scale": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "scratches": {
+      "precision": 1.0,
+      "recall": 0.9777777777777777,
+      "f1": 0.9887640449438202,
+      "support": 45
+    }
+  },
+  "confusion_matrix": [
+    [
+      45,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      45,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      45,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      45,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      45,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      44
+    ]
+  ],
+  "misclassified_count": 1,
+  "misclassified_csv": "results\\int8_dynamic\\int8_dynamic_misclassified.csv",
+  "confusion_matrix_plot": "results\\int8_dynamic\\int8_dynamic_confusion_matrix.png"
+}

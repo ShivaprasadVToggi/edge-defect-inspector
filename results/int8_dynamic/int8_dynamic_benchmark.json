@@ -1,0 +1,33 @@
+{
+  "model_version": "INT8_DYNAMIC",
+  "model_path": "D:\\SIC\\model-artifacts\\int8_dynamic\\mobilenetv3_int8_dynamic.tflite",
+  "model_size_bytes": 1129600,
+  "model_size_mb": 1.077,
+  "batch_size": 1,
+  "warmup_inferences": 20,
+  "measured_inferences": 270,
+  "average_latency_ms": 39.317,
+  "median_latency_p50_ms": 36.241,
+  "p95_latency_ms": 72.782,
+  "minimum_latency_ms": 14.025,
+  "maximum_latency_ms": 118.988,
+  "throughput_fps": 25.434,
+  "memory": {
+    "method": "Separate process-RSS profiling run; psutil Process.memory_info().rss polled every 5 ms; latency run is not monitored.",
+    "baseline_rss_mb": 457.098,
+    "peak_rss_mb": 463.781,
+    "peak_rss_increase_mb": 6.684
+  },
+  "environment": {
+    "cpu_name": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_architecture": "AMD64",
+    "operating_system": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.9",
+    "tensorflow_version": "2.15.0",
+    "tflite_interpreter": "tf.lite.Interpreter",
+    "thread_count": 4
+  },
+  "fp32_tflite_reference": "D:\\SIC\\model-artifacts\\fp32\\mobilenetv3_fp32.tflite",
+  "compression_ratio_fp32_over_model": 3.331034,
+  "model_size_reduction_percent": 69.979
+}

@@ -89,7 +89,7 @@ The project is organized into five phases.
 | 1 | Requirements audit | Completed |
 | 2 | Dataset audit and preprocessing | Completed |
 | 3 | FP32 model development and evaluation | Completed (reported results) |
-| 4 | TFLite model conversion and FP16 quantization | Completed |
+| 4 | FP32 TFLite, FP16, and Dynamic-range INT8 conversion | Completed |
 | 5 | Edge audit and application | Upcoming |
 
 ### Phase 1 --- Requirements Audit
@@ -238,6 +238,7 @@ External model locations (outside this Git repository):
 
 -   `SIC/model-artifacts/fp32/mobilenetv3_fp32.tflite`
 -   `SIC/model-artifacts/fp16/mobilenetv3_fp16.tflite`
+-   `SIC/model-artifacts/int8_dynamic/mobilenetv3_int8_dynamic.tflite`
 -   Original FP32 artifacts remain under
     `SIC/model-artifacts/fp32/models/`.
 
@@ -251,7 +252,43 @@ python src/quantize_fp16.py
 python src/evaluate_fp16.py
 python src/benchmark_tflite.py --model D:\SIC\model-artifacts\fp16\mobilenetv3_fp16.tflite --output results/fp16/fp16_benchmark.json --version FP16 --threads 4
 python src/compare_fp32_fp16.py
+python src/quantize_int8_dynamic.py
+python src/evaluate_int8_dynamic.py
+python src/benchmark_tflite.py --model D:\SIC\model-artifacts\int8_dynamic\mobilenetv3_int8_dynamic.tflite --output results/int8_dynamic/int8_dynamic_benchmark.json --version INT8_DYNAMIC --threads 4
+python src/compare_fp32_fp16_int8_dynamic.py
 ```
+
+The Dynamic-range INT8 branch uses the original FP32 SavedModel directly,
+not FP32 or FP16 TFLite. It uses `Optimize.DEFAULT` without FP16
+`supported_types`, a representative dataset, or full-integer INT8
+configuration.
+
+FlatBuffer verification found 46 INT8 constant tensors, 63 FLOAT32
+constant tensors, and no UINT8 constants. Input and output tensors remain
+FLOAT32. The generated model is genuine Dynamic-range INT8 weight
+quantization, not full-integer INT8.
+
+Actual Dynamic-range INT8 results:
+
+| Metric | Result |
+| :--- | ---: |
+| Accuracy | 99.6296% |
+| Macro-F1 | 0.996296 |
+| Errors | 1 |
+| Model size | 1.077 MB (1,129,600 bytes) |
+| Compression vs FP32 TFLite | 3.331034× |
+| Average CPU latency | 39.317 ms |
+| CPU p50 latency | 36.241 ms |
+| CPU p95 latency | 72.782 ms |
+| Throughput | 25.434 FPS |
+| Peak process RSS | 463.781 MB |
+
+Direct prediction comparison found 268/270 agreements with FP32 (99.259%);
+2 predictions differ. FP32 and Dynamic-range INT8 had the same accuracy
+and Macro-F1, while the worst-class recall changed:
+
+- FP32: inclusion recall 97.7778%; scratches recall 100%.
+- Dynamic-range INT8: inclusion recall 100%; scratches recall 97.7778%.
 
 CPU latency excludes image loading and preprocessing and measures
 `interpreter.invoke()` for batch size 1. Each benchmark uses 20 warm-up
@@ -275,6 +312,12 @@ Generated Phase 4 results:
 -   `results/comparison/fp32_vs_fp16.json`
 -   `results/comparison/fp32_vs_fp16.csv`
 -   `results/comparison/fp32_fp16_prediction_audit.csv`
+-   `results/int8_dynamic/int8_dynamic_conversion_report.json`
+-   `results/int8_dynamic/int8_dynamic_eval_report.json`
+-   `results/int8_dynamic/int8_dynamic_benchmark.json`
+-   `results/int8_dynamic/int8_dynamic_confusion_matrix.png`
+-   `results/int8_dynamic/int8_dynamic_misclassified.csv`
+-   `results/comparison/fp32_fp16_int8_dynamic.json`
 
 ### Phase 5 --- Edge Audit and Application (Upcoming)
 
@@ -426,19 +469,22 @@ write their reports and visualizations under `results/`.
 
 ## Benchmark Results
 
-Phase 4 FP32 TFLite and FP16 TFLite CPU measurements are recorded below.
-Dynamic-range and full-integer INT8 benchmarks remain pending future
+Phase 4 FP32 TFLite, FP16 TFLite, and Dynamic-range INT8 TFLite CPU
+measurements are recorded below. Full-integer INT8 remains pending future
 work.
 
 | Model variant | Size (MB) | Compression | CPU p50 (ms) | CPU p95 (ms) | Peak RAM (MB) | Macro-F1 | Worst-class recall |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | FP32 TFLite | 3.588 | Reference | 1.857 | 2.620 | 468.695 | 0.996296 | 0.977778 |
 | FP16 TFLite | 1.849 | 1.940539× | 1.805 | 2.448 | 472.902 | 0.996296 | 0.977778 |
-| Dynamic INT8 TFLite | --- | --- | --- | --- | --- | --- | --- |
+| Dynamic-range INT8 TFLite | 1.077 | 3.331034× | 36.241 | 72.782 | 463.781 | 0.996296 | 0.977778 |
 | Full Integer INT8 TFLite | --- | --- | --- | --- | --- | --- | --- |
 
-The FP32 and FP16 classification metrics above are from independent
-TFLite evaluations on the locked 270-image test set. The Phase 3 Keras
+The FP32, FP16, and Dynamic-range INT8 classification metrics above are
+from independent TFLite evaluations on the locked 270-image test set.
+Dynamic-range INT8 quantizes weights to INT8 while activations remain
+floating-point for this graph; it is distinct from full-integer INT8,
+which requires activation/input integer quantization. The Phase 3 Keras
 FP32 reference is 99.63% accuracy and 0.9963 Macro-F1.
 
 ## Team
@@ -454,10 +500,11 @@ FP32 reference is 99.63% accuracy and 0.9963 Macro-F1.
 
 **Completed:** Requirements audit, dataset audit and preprocessing, FP32
 model development/evaluation, FP32 TFLite export, FP16 TFLite conversion,
-independent FP32/FP16 evaluation, and CPU benchmarking.
+independent FP32/FP16 evaluation, Dynamic-range INT8 conversion/evaluation,
+and CPU benchmarking.
 
 **Current best recorded model:** Two-phase MobileNetV3Small with 99.63%
 test accuracy and 0.9963 Macro-F1 on the locked 270-image test set.
 
 **Next milestone:** Phase 5 --- edge audit and application work, and
-future dynamic/full-integer INT8 variants.
+future full-integer INT8 variant.

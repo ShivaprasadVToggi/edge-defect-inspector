@@ -131,6 +131,18 @@ def main() -> None:
             "thread_count": args.threads,
         },
     }
+    if args.version.upper() in {"INT8_DYNAMIC", "INT8-DYNAMIC", "DYNAMIC_INT8"}:
+        fp32_reference = SIC_ROOT / "model-artifacts" / "fp32" / "mobilenetv3_fp32.tflite"
+        if fp32_reference.is_file():
+            report["fp32_tflite_reference"] = str(fp32_reference)
+            report["compression_ratio_fp32_over_model"] = round(
+                fp32_reference.stat().st_size / model_path.stat().st_size, 6
+            )
+            report["model_size_reduction_percent"] = round(
+                100 * (fp32_reference.stat().st_size - model_path.stat().st_size)
+                / fp32_reference.stat().st_size,
+                3,
+            )
     output_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 

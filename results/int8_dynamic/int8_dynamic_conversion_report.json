@@ -1,0 +1,1138 @@
+{
+  "success": true,
+  "quantization_type": "Dynamic-range INT8",
+  "source_saved_model": "D:\\SIC\\model-artifacts\\fp32\\models\\mobilenetv3_fp32_savedmodel",
+  "fp32_tflite_reference": "D:\\SIC\\model-artifacts\\fp32\\mobilenetv3_fp32.tflite",
+  "output_model": "D:\\SIC\\model-artifacts\\int8_dynamic\\mobilenetv3_int8_dynamic.tflite",
+  "tensorflow_version": "2.15.0",
+  "python_version": "3.11.9",
+  "settings": {
+    "optimizations": [
+      "Optimize.DEFAULT"
+    ],
+    "supported_types": null,
+    "representative_dataset": false,
+    "full_integer_int8": false
+  },
+  "fp32_tflite_size_bytes": 3762736,
+  "int8_dynamic_size_bytes": 1129600,
+  "compression_ratio_fp32_over_int8_dynamic": 3.331034,
+  "flatbuffer_verification": {
+    "tensor_counts": {
+      "FLOAT32": 176,
+      "FLOAT16": 0,
+      "INT32": 3,
+      "UINT8": 0,
+      "INT64": 0,
+      "STRING": 0,
+      "BOOL": 0,
+      "INT16": 0,
+      "COMPLEX64": 0,
+      "INT8": 46
+    },
+    "constant_counts": {
+      "INT8": 46,
+      "UINT8": 0,
+      "FLOAT32": 63,
+      "FLOAT16": 0
+    },
+    "constants": [
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/rescaling/Cast/x",
+        "shape": [],
+        "type": "FLOAT32",
+        "buffer_bytes": 4
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/depthwise/pad/Pad/paddings",
+        "shape": [
+          4,
+          2
+        ],
+        "type": "INT32",
+        "buffer_bytes": 32
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/squeeze_excite/AvgPool/Mean/reduction_indices",
+        "shape": [
+          2
+        ],
+        "type": "INT32",
+        "buffer_bytes": 8
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/depthwise/pad/Pad/paddings",
+        "shape": [
+          4,
+          2
+        ],
+        "type": "INT32",
+        "buffer_bytes": 32
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/rescaling/Cast_1/x",
+        "shape": [],
+        "type": "FLOAT32",
+        "buffer_bytes": 4
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/tf.math.multiply/Mul/y",
+        "shape": [],
+        "type": "FLOAT32",
+        "buffer_bytes": 4
+      },
+      {
+        "name": "mobilenetv3_small_fp32/predictions/BiasAdd/ReadVariableOp",
+        "shape": [
+          6
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 24
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/project/Conv2D",
+        "shape": [
+          16,
+          1,
+          1,
+          16
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 1024
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          16,
+          1,
+          1,
+          8
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 512
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          8,
+          1,
+          1,
+          16
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 512
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/Conv/Conv2D",
+        "shape": [
+          16,
+          3,
+          3,
+          3
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 1728
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/Conv_1/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          576
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          96
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 384
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          576
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          96
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 384
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          576
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          96
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 384
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          288
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 1152
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          48
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 192
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          144
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 576
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          48
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 192
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          120
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 480
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          40
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 160
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          240
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 960
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          40
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 160
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          240
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 960
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          40
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 160
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          16
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 64
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          8
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 32
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_2/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_1/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/project/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          16
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 64
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_1/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          72
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 288
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_1/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          72
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 288
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_2/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          88
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 352
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_2/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          88
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 352
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          96
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 384
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          24
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 96
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_9/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_4/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/project/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          96
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 384
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          240
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 960
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          64
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 256
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_12/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_7/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          240
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 960
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          240
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 960
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          64
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 256
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_15/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_10/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          240
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 960
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          120
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 480
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          32
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 128
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_18/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_13/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          120
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 480
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          144
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 576
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          40
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 160
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_21/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_16/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          144
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 576
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          288
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 1152
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          72
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 288
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_24/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_19/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          288
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 1152
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          576
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          144
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 576
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_27/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_22/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          576
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/depthwise/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          576
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv/BiasAdd/ReadVariableOp",
+        "shape": [
+          144
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 576
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/re_lu_30/Relu6;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add_25/AddV2;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv_1/BiasAdd/ReadVariableOp;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv_1/BiasAdd;mobilenetv3_small_fp32/MobilenetV3small/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv_1/Conv2D;mobilenetv3_small_fp32/MobilenetV3small/tf.__operators__.add/y",
+        "shape": [
+          576
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/Conv/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          16
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 64
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/project/Conv2D",
+        "shape": [
+          1,
+          3,
+          3,
+          16
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 576
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          16
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 64
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_1/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_1/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          1,
+          3,
+          3,
+          72
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 2592
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_1/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          24
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 96
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_2/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_2/depthwise/depthwise",
+        "shape": [
+          1,
+          3,
+          3,
+          88
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 3168
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_2/project/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          24
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 96
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/expand/BatchNorm/FusedBatchNormV3",
+        "shape": [
+          96
+        ],
+        "type": "FLOAT32",
+        "buffer_bytes": 384
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/project/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          96
+        ],
+        "type": "INT8",
+        "buffer_bytes": 2400
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          240
+        ],
+        "type": "INT8",
+        "buffer_bytes": 6000
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          240
+        ],
+        "type": "INT8",
+        "buffer_bytes": 6000
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          120
+        ],
+        "type": "INT8",
+        "buffer_bytes": 3000
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          144
+        ],
+        "type": "INT8",
+        "buffer_bytes": 3600
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          288
+        ],
+        "type": "INT8",
+        "buffer_bytes": 7200
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/Conv_1/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          576
+        ],
+        "type": "INT8",
+        "buffer_bytes": 14400
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/depthwise/BatchNorm/FusedBatchNormV3;mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/depthwise/depthwise;mobilenetv3_small_fp32/MobilenetV3small/Conv_1/Conv2D",
+        "shape": [
+          1,
+          5,
+          5,
+          576
+        ],
+        "type": "INT8",
+        "buffer_bytes": 14400
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_1/expand/Conv2D",
+        "shape": [
+          72,
+          1,
+          1,
+          16
+        ],
+        "type": "INT8",
+        "buffer_bytes": 1152
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_1/project/Conv2D",
+        "shape": [
+          24,
+          1,
+          1,
+          72
+        ],
+        "type": "INT8",
+        "buffer_bytes": 1728
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_2/expand/Conv2D",
+        "shape": [
+          88,
+          1,
+          1,
+          24
+        ],
+        "type": "INT8",
+        "buffer_bytes": 2112
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_2/project/Conv2D",
+        "shape": [
+          24,
+          1,
+          1,
+          88
+        ],
+        "type": "INT8",
+        "buffer_bytes": 2112
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/expand/Conv2D",
+        "shape": [
+          96,
+          1,
+          1,
+          24
+        ],
+        "type": "INT8",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          24,
+          1,
+          1,
+          96
+        ],
+        "type": "INT8",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          96,
+          1,
+          1,
+          24
+        ],
+        "type": "INT8",
+        "buffer_bytes": 2304
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_3/project/Conv2D",
+        "shape": [
+          40,
+          1,
+          1,
+          96
+        ],
+        "type": "INT8",
+        "buffer_bytes": 3840
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/expand/Conv2D",
+        "shape": [
+          240,
+          1,
+          1,
+          40
+        ],
+        "type": "INT8",
+        "buffer_bytes": 9600
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          64,
+          1,
+          1,
+          240
+        ],
+        "type": "INT8",
+        "buffer_bytes": 15360
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          240,
+          1,
+          1,
+          64
+        ],
+        "type": "INT8",
+        "buffer_bytes": 15360
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_4/project/Conv2D",
+        "shape": [
+          40,
+          1,
+          1,
+          240
+        ],
+        "type": "INT8",
+        "buffer_bytes": 9600
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/expand/Conv2D",
+        "shape": [
+          240,
+          1,
+          1,
+          40
+        ],
+        "type": "INT8",
+        "buffer_bytes": 9600
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          64,
+          1,
+          1,
+          240
+        ],
+        "type": "INT8",
+        "buffer_bytes": 15360
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          240,
+          1,
+          1,
+          64
+        ],
+        "type": "INT8",
+        "buffer_bytes": 15360
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_5/project/Conv2D",
+        "shape": [
+          40,
+          1,
+          1,
+          240
+        ],
+        "type": "INT8",
+        "buffer_bytes": 9600
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/expand/Conv2D",
+        "shape": [
+          120,
+          1,
+          1,
+          40
+        ],
+        "type": "INT8",
+        "buffer_bytes": 4800
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          32,
+          1,
+          1,
+          120
+        ],
+        "type": "INT8",
+        "buffer_bytes": 3840
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          120,
+          1,
+          1,
+          32
+        ],
+        "type": "INT8",
+        "buffer_bytes": 3840
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_6/project/Conv2D",
+        "shape": [
+          48,
+          1,
+          1,
+          120
+        ],
+        "type": "INT8",
+        "buffer_bytes": 5760
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/expand/Conv2D",
+        "shape": [
+          144,
+          1,
+          1,
+          48
+        ],
+        "type": "INT8",
+        "buffer_bytes": 6912
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          40,
+          1,
+          1,
+          144
+        ],
+        "type": "INT8",
+        "buffer_bytes": 5760
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          144,
+          1,
+          1,
+          40
+        ],
+        "type": "INT8",
+        "buffer_bytes": 5760
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_7/project/Conv2D",
+        "shape": [
+          48,
+          1,
+          1,
+          144
+        ],
+        "type": "INT8",
+        "buffer_bytes": 6912
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/expand/Conv2D",
+        "shape": [
+          288,
+          1,
+          1,
+          48
+        ],
+        "type": "INT8",
+        "buffer_bytes": 13824
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          72,
+          1,
+          1,
+          288
+        ],
+        "type": "INT8",
+        "buffer_bytes": 20736
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          288,
+          1,
+          1,
+          72
+        ],
+        "type": "INT8",
+        "buffer_bytes": 20736
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_8/project/Conv2D",
+        "shape": [
+          96,
+          1,
+          1,
+          288
+        ],
+        "type": "INT8",
+        "buffer_bytes": 27648
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/expand/Conv2D",
+        "shape": [
+          576,
+          1,
+          1,
+          96
+        ],
+        "type": "INT8",
+        "buffer_bytes": 55296
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          144,
+          1,
+          1,
+          576
+        ],
+        "type": "INT8",
+        "buffer_bytes": 82944
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          576,
+          1,
+          1,
+          144
+        ],
+        "type": "INT8",
+        "buffer_bytes": 82944
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_9/project/Conv2D",
+        "shape": [
+          96,
+          1,
+          1,
+          576
+        ],
+        "type": "INT8",
+        "buffer_bytes": 55296
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/expand/Conv2D",
+        "shape": [
+          576,
+          1,
+          1,
+          96
+        ],
+        "type": "INT8",
+        "buffer_bytes": 55296
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv/Conv2D",
+        "shape": [
+          144,
+          1,
+          1,
+          576
+        ],
+        "type": "INT8",
+        "buffer_bytes": 82944
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/squeeze_excite/Conv_1/Conv2D",
+        "shape": [
+          576,
+          1,
+          1,
+          144
+        ],
+        "type": "INT8",
+        "buffer_bytes": 82944
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/expanded_conv_10/project/Conv2D",
+        "shape": [
+          96,
+          1,
+          1,
+          576
+        ],
+        "type": "INT8",
+        "buffer_bytes": 55296
+      },
+      {
+        "name": "mobilenetv3_small_fp32/MobilenetV3small/Conv_1/Conv2D",
+        "shape": [
+          576,
+          1,
+          1,
+          96
+        ],
+        "type": "INT8",
+        "buffer_bytes": 55296
+      },
+      {
+        "name": "mobilenetv3_small_fp32/predictions/MatMul",
+        "shape": [
+          6,
+          576
+        ],
+        "type": "INT8",
+        "buffer_bytes": 3456
+      }
+    ],
+    "operator_counts": {
+      "MUL": 19,
+      "ADD": 7,
+      "CONV_2D": 41,
+      "HARD_SWISH": 18,
+      "PAD": 4,
+      "DEPTHWISE_CONV_2D": 11,
+      "MEAN": 10,
+      "FULLY_CONNECTED": 1,
+      "SOFTMAX": 1
+    },
+    "quantized_weight_operators": [
+      "CONV_2D",
+      "DEPTHWISE_CONV_2D",
+      "FULLY_CONNECTED"
+    ],
+    "unquantized_or_float32_operators": {
+      "MUL": 19,
+      "ADD": 7,
+      "HARD_SWISH": 18,
+      "PAD": 4,
+      "MEAN": 10,
+      "SOFTMAX": 1
+    },
+    "dynamic_activation_quantization_supported": false,
+    "activation_quantization": "none; activations remain FLOAT32",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "<class 'numpy.float32'>"
+      }
+    ],
+    "outputs": [
+      {
+        "shape": [
+          1,
+          6
+        ],
+        "dtype": "<class 'numpy.float32'>"
+      }
+    ]
+  },
+  "genuine_int8_weight_quantization": true
+}

@@ -1,0 +1,2 @@
+file_path,processed_file_path,true_class_id,true_class,pred_class_id,pred_class,confidence,true_class_prob
+data/raw/NEU-DET/train/images/scratches/scratches_18.jpg,data/processed/test/scratches_18_processed.png,5,scratches,1,inclusion,0.8066952228546143,0.19327253103256226
