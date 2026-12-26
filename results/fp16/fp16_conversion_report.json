@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "tensorflow_version": "2.15.0",
+  "python_version": "3.11.9",
+  "source_saved_model": "D:\\SIC\\model-artifacts\\fp32\\models\\mobilenetv3_fp32_savedmodel",
+  "output_model": "D:\\SIC\\model-artifacts\\fp16\\mobilenetv3_fp16.tflite",
+  "fp32_tflite_reference": "D:\\SIC\\model-artifacts\\fp32\\mobilenetv3_fp32.tflite",
+  "settings": {
+    "optimizations": [
+      "Optimize.DEFAULT"
+    ],
+    "target_spec_supported_types": [
+      "tf.float16"
+    ]
+  },
+  "fp32_tflite_size_bytes": 3762736,
+  "fp16_tflite_size_bytes": 1939016,
+  "compression_ratio_fp32_over_fp16": 1.940539
+}

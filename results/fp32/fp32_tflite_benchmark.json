@@ -1,0 +1,30 @@
+{
+  "model_version": "FP32",
+  "model_path": "D:\\SIC\\model-artifacts\\fp32\\mobilenetv3_fp32.tflite",
+  "model_size_bytes": 3762736,
+  "model_size_mb": 3.588,
+  "batch_size": 1,
+  "warmup_inferences": 20,
+  "measured_inferences": 270,
+  "average_latency_ms": 1.958,
+  "median_latency_p50_ms": 1.857,
+  "p95_latency_ms": 2.62,
+  "minimum_latency_ms": 1.583,
+  "maximum_latency_ms": 4.483,
+  "throughput_fps": 510.692,
+  "memory": {
+    "method": "Separate process-RSS profiling run; psutil Process.memory_info().rss polled every 5 ms; latency run is not monitored.",
+    "baseline_rss_mb": 465.031,
+    "peak_rss_mb": 468.695,
+    "peak_rss_increase_mb": 3.664
+  },
+  "environment": {
+    "cpu_name": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_architecture": "AMD64",
+    "operating_system": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.9",
+    "tensorflow_version": "2.15.0",
+    "tflite_interpreter": "tf.lite.Interpreter",
+    "thread_count": 4
+  }
+}

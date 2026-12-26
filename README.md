@@ -24,6 +24,8 @@ inference latency, memory usage, and per-class recall.
     phases.
 -   **Current best FP32 result:** 99.63% test accuracy and 0.9963
     Macro-F1 on the locked 270-image test set.
+-   **Phase 4 TFLite FP32/FP16:** Both variants independently achieve
+    99.6296% test accuracy and 0.996296 Macro-F1 in the TFLite evaluations.
 -   **Deployment direction:** TensorFlow Lite, CPU inference, and an
     interactive inspection application.
 
@@ -87,7 +89,7 @@ The project is organized into five phases.
 | 1 | Requirements audit | Completed |
 | 2 | Dataset audit and preprocessing | Completed |
 | 3 | FP32 model development and evaluation | Completed (reported results) |
-| 4 | TFLite model conversion and quantization | Upcoming |
+| 4 | TFLite model conversion and FP16 quantization | Completed |
 | 5 | Edge audit and application | Upcoming |
 
 ### Phase 1 --- Requirements Audit
@@ -160,7 +162,7 @@ classified as `scratches` with 90.6% predicted-class confidence.
 > not currently tracked in this repository because model artifacts are
 > excluded by `.gitignore`.
 
-### Phase 4 --- Model Quantization (Upcoming)
+### Phase 4 --- Model Quantization Scope
 
 Planned model variants:
 
@@ -181,6 +183,98 @@ The quantized variants will be compared against the FP32 reference for:
 -   Accuracy and Macro-F1
 -   Per-class precision and recall
 -   Prediction changes and failure cases
+
+### Phase 4 --- TFLite FP32 and FP16 (Implemented)
+
+The existing MobileNetV3Small FP32 SavedModel is converted separately:
+
+-   Unquantized FP32 TFLite export from the SavedModel.
+-   FP16 post-training weight quantization using `Optimize.DEFAULT` and
+    `tf.float16`.
+-   FP32 and FP16 remain separate artifacts; the original Keras
+    checkpoint and SavedModel are not modified.
+
+#### Independent FP32/FP16 results
+
+The independently evaluated TFLite models use the same locked 270-image
+test manifest and preprocessing.
+
+| Metric | FP32 TFLite | FP16 TFLite |
+| :--- | ---: | ---: |
+| Accuracy | 99.6296% | 99.6296% |
+| Macro-F1 | 0.996296 | 0.996296 |
+| Errors | 1 | 1 |
+| Model size | 3.588 MB (3,762,736 bytes) | 1.849 MB (1,939,016 bytes) |
+| Compression ratio | Reference | 1.940539× vs FP32 |
+| Average CPU latency | 1.958 ms | 1.884 ms |
+| CPU p50 latency | 1.857 ms | 1.805 ms |
+| CPU p95 latency | 2.620 ms | 2.448 ms |
+| Throughput | 510.692 FPS | 530.829 FPS |
+| Peak process RSS | 468.695 MB | 472.902 MB |
+
+The reported FP32 TFLite and FP16 TFLite metrics are close to, but not
+assumed to be identical with, the Phase 3 Keras FP32 reference:
+
+| Model | Test accuracy | Macro-F1 |
+| :--- | ---: | ---: |
+| Phase 3 Keras FP32 reference | 99.63% | 0.9963 |
+| TFLite FP32 | 99.6296% | 0.996296 |
+| TFLite FP16 | 99.6296% | 0.996296 |
+
+Both TFLite variants predicted 269/270 test images correctly. Direct
+prediction auditing found 270/270 identical predicted classes (100%
+agreement), with one shared misclassification:
+`inclusion_283.jpg`, predicted as `scratches` in both variants. Across
+the 270 test samples, the maximum absolute output-score difference was
+`0.0366982222` and the mean absolute output-score difference was
+`9.23802436e-05`.
+
+FlatBuffer inspection confirmed that the FP16 artifact contains 109
+FLOAT16 constant tensors and 109 weight DEQUANTIZE operators, versus 109
+FLOAT32 constant tensors in FP32. FP16 is genuine FP16 weight
+quantization; FP16 TFLite input and output tensors remain FLOAT32.
+
+External model locations (outside this Git repository):
+
+-   `SIC/model-artifacts/fp32/mobilenetv3_fp32.tflite`
+-   `SIC/model-artifacts/fp16/mobilenetv3_fp16.tflite`
+-   Original FP32 artifacts remain under
+    `SIC/model-artifacts/fp32/models/`.
+
+Run Phase 4 scripts from `edge-defect-inspector/`:
+
+```text
+python src/export_tflite_fp32.py
+python src/evaluate_tflite_fp32.py
+python src/benchmark_tflite.py --model D:\SIC\model-artifacts\fp32\mobilenetv3_fp32.tflite --output results/fp32/fp32_tflite_benchmark.json --version FP32 --threads 4
+python src/quantize_fp16.py
+python src/evaluate_fp16.py
+python src/benchmark_tflite.py --model D:\SIC\model-artifacts\fp16\mobilenetv3_fp16.tflite --output results/fp16/fp16_benchmark.json --version FP16 --threads 4
+python src/compare_fp32_fp16.py
+```
+
+CPU latency excludes image loading and preprocessing and measures
+`interpreter.invoke()` for batch size 1. Each benchmark uses 20 warm-up
+inferences, the same 270 preloaded test tensors and four interpreter
+threads. Memory is profiled in a separate run: process RSS is sampled
+with `psutil` every 5 ms so memory monitoring does not affect latency
+timing. The benchmark JSON records baseline RSS, peak RSS, CPU/OS/Python/
+TensorFlow details and interpreter thread count.
+
+Generated Phase 4 results:
+
+-   `results/fp32/fp32_tflite_eval_report.json`
+-   `results/fp32/fp32_tflite_benchmark.json`
+-   `results/fp32/fp32_tflite_confusion_matrix.png`
+-   `results/fp32/fp32_tflite_misclassified.csv`
+-   `results/fp16/fp16_conversion_report.json`
+-   `results/fp16/fp16_eval_report.json`
+-   `results/fp16/fp16_benchmark.json`
+-   `results/fp16/fp16_confusion_matrix.png`
+-   `results/fp16/fp16_misclassified.csv`
+-   `results/comparison/fp32_vs_fp16.json`
+-   `results/comparison/fp32_vs_fp16.csv`
+-   `results/comparison/fp32_fp16_prediction_audit.csv`
 
 ### Phase 5 --- Edge Audit and Application (Upcoming)
 
@@ -332,18 +426,20 @@ write their reports and visualizations under `results/`.
 
 ## Benchmark Results
 
-CPU benchmark results will be added after Phase 4 and Phase 5
-experiments. No latency, RAM, or quantized model-size values are claimed
-yet.
+Phase 4 FP32 TFLite and FP16 TFLite CPU measurements are recorded below.
+Dynamic-range and full-integer INT8 benchmarks remain pending future
+work.
 
 | Model variant | Size (MB) | Compression | CPU p50 (ms) | CPU p95 (ms) | Peak RAM (MB) | Macro-F1 | Worst-class recall |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| FP32 reference | --- | --- | --- | --- | --- | 0.9963\* | 0.9778\* |
-| FP16 TFLite | --- | --- | --- | --- | --- | --- | --- |
+| FP32 TFLite | 3.588 | Reference | 1.857 | 2.620 | 468.695 | 0.996296 | 0.977778 |
+| FP16 TFLite | 1.849 | 1.940539× | 1.805 | 2.448 | 472.902 | 0.996296 | 0.977778 |
 | Dynamic INT8 TFLite | --- | --- | --- | --- | --- | --- | --- |
 | Full Integer INT8 TFLite | --- | --- | --- | --- | --- | --- | --- |
 
-`* FP32 classification metrics are from the recorded 270-image test evaluation. CPU performance measurements are pending.`
+The FP32 and FP16 classification metrics above are from independent
+TFLite evaluations on the locked 270-image test set. The Phase 3 Keras
+FP32 reference is 99.63% accuracy and 0.9963 Macro-F1.
 
 ## Team
 
@@ -356,13 +452,12 @@ yet.
 
 ## Current Project Status
 
-**Completed:** Requirements audit, dataset audit and preprocessing, and
-FP32 model development/evaluation (as recorded in the repository
-artifacts).
+**Completed:** Requirements audit, dataset audit and preprocessing, FP32
+model development/evaluation, FP32 TFLite export, FP16 TFLite conversion,
+independent FP32/FP16 evaluation, and CPU benchmarking.
 
 **Current best recorded model:** Two-phase MobileNetV3Small with 99.63%
 test accuracy and 0.9963 Macro-F1 on the locked 270-image test set.
 
-**Next milestone:** Phase 4 --- convert the FP32 reference model to
-TensorFlow Lite formats, perform FP16 and INT8 quantization, and
-benchmark the resulting models on CPU.
+**Next milestone:** Phase 5 --- edge audit and application work, and
+future dynamic/full-integer INT8 variants.

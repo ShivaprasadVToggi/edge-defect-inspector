@@ -1,0 +1,45 @@
+{
+  "keras_fp32_reference": {
+    "accuracy": 0.9963,
+    "macro_f1": 0.9963,
+    "source": "Phase 3 reported MobileNetV3Small result"
+  },
+  "fp32_tflite": {
+    "accuracy": 0.9962962962962963,
+    "macro_f1": 0.9962958389924682,
+    "per_class_recall": {
+      "crazing": 1.0,
+      "inclusion": 0.9777777777777777,
+      "patches": 1.0,
+      "pitted_surface": 1.0,
+      "rolled-in_scale": 1.0,
+      "scratches": 1.0
+    },
+    "model_size_bytes": 3762736,
+    "average_latency_ms": 1.958,
+    "p50_latency_ms": 1.857,
+    "p95_latency_ms": 2.62,
+    "throughput_fps": 510.692,
+    "peak_ram_mb": 468.695
+  },
+  "fp16_tflite": {
+    "accuracy": 0.9962962962962963,
+    "macro_f1": 0.9962958389924682,
+    "per_class_recall": {
+      "crazing": 1.0,
+      "inclusion": 0.9777777777777777,
+      "patches": 1.0,
+      "pitted_surface": 1.0,
+      "rolled-in_scale": 1.0,
+      "scratches": 1.0
+    },
+    "model_size_bytes": 1939016,
+    "compression_ratio_fp32_over_fp16": 1.940539,
+    "average_latency_ms": 1.884,
+    "p50_latency_ms": 1.805,
+    "p95_latency_ms": 2.448,
+    "throughput_fps": 530.829,
+    "peak_ram_mb": 472.902
+  },
+  "selection_note": "No winner should be selected from accuracy alone; compare size, latency, RAM, and per-class recall."
+}

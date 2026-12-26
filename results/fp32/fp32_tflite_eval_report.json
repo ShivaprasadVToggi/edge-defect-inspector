@@ -1,0 +1,129 @@
+{
+  "model_type": "TFLite FP32",
+  "model_path": "D:\\SIC\\model-artifacts\\fp32\\mobilenetv3_fp32.tflite",
+  "test_manifest": "data/manifests/test.csv",
+  "num_test_samples": 270,
+  "class_names": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "input_tensor": {
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "output_tensor": {
+    "shape": [
+      1,
+      6
+    ],
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "accuracy": 0.9962962962962963,
+  "macro_precision": 0.996376811594203,
+  "macro_recall": 0.9962962962962963,
+  "macro_f1": 0.9962958389924682,
+  "per_class": {
+    "crazing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "inclusion": {
+      "precision": 1.0,
+      "recall": 0.9777777777777777,
+      "f1": 0.9887640449438202,
+      "support": 45
+    },
+    "patches": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "pitted_surface": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "rolled-in_scale": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "scratches": {
+      "precision": 0.9782608695652174,
+      "recall": 1.0,
+      "f1": 0.989010989010989,
+      "support": 45
+    }
+  },
+  "confusion_matrix": [
+    [
+      45,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      44,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      45,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      45,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      45,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      45
+    ]
+  ],
+  "confusion_matrix_plot": "results\\fp32\\fp32_tflite_confusion_matrix.png",
+  "misclassified_count": 1,
+  "misclassified_csv": "results\\fp32\\fp32_tflite_misclassified.csv",
+  "keras_fp32_reference": {
+    "accuracy": 0.9963,
+    "macro_f1": 0.9963
+  }
+}
