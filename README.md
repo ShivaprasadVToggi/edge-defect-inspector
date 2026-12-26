@@ -47,26 +47,13 @@ leaving 1,799 unique images.
 
 ### Audited dataset split
 
-  ------------------------------------------------------------------------
-  Partition                                   Images Notes
-  --------------------- ---------------------------- ---------------------
-  Train                                        1,259 Used for model
-                                                     training
-
-  Validation                                     270 Used for model
-                                                     selection and
-                                                     monitoring
-
-  Test                                           270 Locked final
-                                                     evaluation set
-
-  Calibration                                    150 25 per class; subset
-                                                     of train, not an
-                                                     additional partition
-
-  **Unique dataset**                       **1,799** Train + validation +
-                                                     test
-  ------------------------------------------------------------------------
+| Partition | Images | Notes |
+| :--- | ---: | :--- |
+| Train | 1,259 | Used for model training |
+| Validation | 270 | Used for model selection and monitoring |
+| Test | 270 | Locked final evaluation set |
+| Calibration | 150 | 25 per class; subset of train, not an additional partition |
+| **Unique dataset** | **1,799** | Train + validation + test |
 
 The calibration set is drawn only from the training partition and is
 intended for post-training quantization calibration.
@@ -95,23 +82,13 @@ Setup](#dataset-setup).
 
 The project is organized into five phases.
 
-  -----------------------------------------------------------------------
-  Phase                   Work                    Status
-  ----------------------- ----------------------- -----------------------
-  1                       Requirements audit      Completed
-
-  2                       Dataset audit and       Completed
-                          preprocessing           
-
-  3                       FP32 model development  Completed (reported
-                          and evaluation          results)
-
-  4                       TFLite model conversion Upcoming
-                          and quantization        
-
-  5                       Edge audit and          Upcoming
-                          application             
-  -----------------------------------------------------------------------
+| Phase | Work | Status |
+| :--- | :--- | :--- |
+| 1 | Requirements audit | Completed |
+| 2 | Dataset audit and preprocessing | Completed |
+| 3 | FP32 model development and evaluation | Completed (reported results) |
+| 4 | TFLite model conversion and quantization | Upcoming |
+| 5 | Edge audit and application | Upcoming |
 
 ### Phase 1 --- Requirements Audit
 
@@ -136,22 +113,12 @@ The project is organized into five phases.
 
 The training and evaluation implementation is organized as follows:
 
-  -----------------------------------------------------------------------
-  File                                Responsibility
-  ----------------------------------- -----------------------------------
-  `src/dataset.py`                    Manifest-driven TensorFlow input
-                                      pipeline and split-integrity checks
-
-  `src/train.py`                      Three-layer CNN baseline and
-                                      two-phase MobileNetV3Small training
-
-  `src/evaluate_fp32.py`              Locked test-set evaluation,
-                                      confusion matrices, metrics, and
-                                      misclassification CSV
-
-  `src/gradcam.py`                    Grad-CAM visual audits for selected
-                                      test samples and errors
-  -----------------------------------------------------------------------
+| File | Responsibility |
+| :--- | :--- |
+| `src/dataset.py` | Manifest-driven TensorFlow input pipeline and split-integrity checks |
+| `src/train.py` | Three-layer CNN baseline and two-phase MobileNetV3Small training |
+| `src/evaluate_fp32.py` | Locked test-set evaluation, confusion matrices, metrics, and misclassification CSV |
+| `src/gradcam.py` | Grad-CAM visual audits for selected test samples and errors |
 
 Training uses the training and validation partitions. The final
 evaluation script evaluates the saved FP32 models against
@@ -162,15 +129,10 @@ evaluation script evaluates the saved FP32 models against
 Results recorded in `results/fp32_eval_report.json` on the 270-image
 locked test manifest:
 
-  ------------------------------------------------------------------------------------
-  Model                 Test accuracy       Macro-F1 Worst-class recall         Errors
-  -------------------- -------------- -------------- ------------------ --------------
-  Baseline 3-layer CNN         90.37%         0.9020             73.33%             26
-                            (244/270)                  (pitted_surface) 
-
-  **MobileNetV3Small         **99.63%     **0.9963**           **97.78%          **1**
-  (two-phase)**           (269/270)**                     (inclusion)** 
-  ------------------------------------------------------------------------------------
+| Model | Test accuracy | Macro-F1 | Worst-class recall | Errors |
+| :--- | :---: | :---: | :---: | :---: |
+| Baseline 3-layer CNN | 90.37% (244/270) | 0.9020 | 73.33% (pitted_surface) | 26 |
+| **MobileNetV3Small (two-phase)** | **99.63% (269/270)** | **0.9963** | **97.78% (inclusion)** | **1** |
 
 The single recorded MobileNetV3Small error is `inclusion_283.jpg`,
 classified as `scratches` with 90.6% predicted-class confidence.
@@ -354,19 +316,19 @@ write their reports and visualizations under `results/`.
 
 ## Technology Stack
 
-  Area                     Technologies
-  ------------------------ ------------------------------
-  Language                 Python
-  Deep learning            TensorFlow 2.15, Keras
-  Architectures            Custom CNN, MobileNetV3Small
-  Data pipeline            TensorFlow `tf.data`, Pandas
-  Image processing         OpenCV, Pillow, NumPy
-  Evaluation               scikit-learn
-  Explainability           Grad-CAM
-  Edge deployment target   TensorFlow Lite
-  Benchmarking             `time.perf_counter`, psutil
-  Development              Google Colab, Git, GitHub
-  Planned application      Streamlit or Gradio
+| Area | Technologies |
+| :--- | :--- |
+| Language | Python |
+| Deep learning | TensorFlow 2.15, Keras |
+| Architectures | Custom CNN, MobileNetV3Small |
+| Data pipeline | TensorFlow `tf.data`, Pandas |
+| Image processing | OpenCV, Pillow, NumPy |
+| Evaluation | scikit-learn |
+| Explainability | Grad-CAM |
+| Edge deployment target | TensorFlow Lite |
+| Benchmarking | `time.perf_counter`, psutil |
+| Development | Google Colab, Git, GitHub |
+| Planned application | Streamlit or Gradio |
 
 ## Benchmark Results
 
@@ -374,22 +336,12 @@ CPU benchmark results will be added after Phase 4 and Phase 5
 experiments. No latency, RAM, or quantized model-size values are claimed
 yet.
 
-  ------------------------------------------------------------------------------------------
-  Model       Size (MB)   Compression   CPU p50   CPU p95  Peak RAM   Macro-F1   Worst-class
-  variant                                  (ms)      (ms)      (MB)                   recall
-  ----------- --------- ------------- --------- --------- --------- ---------- -------------
-  FP32              ---           ---       ---       ---       ---   0.9963\*      0.9778\*
-  reference                                                                    
-
-  FP16 TFLite       ---           ---       ---       ---       ---        ---           ---
-
-  Dynamic           ---           ---       ---       ---       ---        ---           ---
-  INT8 TFLite                                                                  
-
-  Full              ---           ---       ---       ---       ---        ---           ---
-  Integer                                                                      
-  INT8 TFLite                                                                  
-  ------------------------------------------------------------------------------------------
+| Model variant | Size (MB) | Compression | CPU p50 (ms) | CPU p95 (ms) | Peak RAM (MB) | Macro-F1 | Worst-class recall |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| FP32 reference | --- | --- | --- | --- | --- | 0.9963\* | 0.9778\* |
+| FP16 TFLite | --- | --- | --- | --- | --- | --- | --- |
+| Dynamic INT8 TFLite | --- | --- | --- | --- | --- | --- | --- |
+| Full Integer INT8 TFLite | --- | --- | --- | --- | --- | --- | --- |
 
 `* FP32 classification metrics are from the recorded 270-image test evaluation. CPU performance measurements are pending.`
 
