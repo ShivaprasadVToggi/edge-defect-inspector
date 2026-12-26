@@ -1,0 +1,298 @@
+{
+  "evaluation_split": "data/manifests/val.csv (test.csv remains locked)",
+  "tensorflow_version": "2.15.0",
+  "python_version": "3.11.16",
+  "source_saved_model": "models/mobilenetv3_fp32_savedmodel",
+  "fp32_tflite_reference": "models/mobilenetv3_fp32.tflite",
+  "fp32_tflite_size_bytes": 3762736,
+  "experiments": {
+    "baseline_full_int8_cal150": {
+      "name": "Baseline Full INT8 PTQ (cal=150, int8 I/O)",
+      "model_path": "models/mobilenetv3_full_int8.tflite",
+      "config": {
+        "calibration_manifest": "data/manifests/calibration.csv",
+        "calibration_samples": 150,
+        "supported_ops": [
+          "TFLITE_BUILTINS_INT8"
+        ],
+        "inference_input_type": "tf.int8",
+        "inference_output_type": "tf.int8"
+      },
+      "size_bytes": 1237416,
+      "size_mb": 1.237,
+      "size_mib": 1.18,
+      "compression_ratio_vs_fp32_tflite": 3.040801,
+      "size_reduction_percent": 67.114,
+      "flatbuffer_verification": {
+        "tensor_counts": {
+          "INT32": 56,
+          "INT8": 169
+        },
+        "constant_counts": {
+          "INT32": 56,
+          "INT8": 56
+        },
+        "operator_counts": {
+          "ADD": 7,
+          "CONV_2D": 41,
+          "DEPTHWISE_CONV_2D": 11,
+          "FULLY_CONNECTED": 1,
+          "HARD_SWISH": 18,
+          "MEAN": 10,
+          "MUL": 19,
+          "PAD": 4,
+          "SOFTMAX": 1
+        },
+        "float32_tensor_count": 0,
+        "int8_tensor_count": 169,
+        "int32_tensor_count": 56
+      },
+      "val_evaluation": {
+        "manifest": "data/manifests/val.csv",
+        "num_samples": 270,
+        "correct": 152,
+        "val_accuracy": 0.562963,
+        "per_class_recall": {
+          "crazing": 0.577778,
+          "inclusion": 0.0,
+          "patches": 0.977778,
+          "pitted_surface": 0.822222,
+          "rolled-in_scale": 0.0,
+          "scratches": 1.0
+        },
+        "worst_class_recall": 0.0,
+        "worst_recall_class": "inclusion",
+        "predicted_class_distribution": {
+          "crazing": 26,
+          "patches": 102,
+          "pitted_surface": 39,
+          "scratches": 103
+        },
+        "input_details": [
+          {
+            "name": "serving_default_input_rgb_0_255:0",
+            "shape": [
+              1,
+              224,
+              224,
+              3
+            ],
+            "dtype": "int8",
+            "scale": 1.0,
+            "zero_point": -128
+          }
+        ],
+        "output_details": [
+          {
+            "name": "StatefulPartitionedCall:0",
+            "shape": [
+              1,
+              6
+            ],
+            "dtype": "int8",
+            "scale": 0.00390625,
+            "zero_point": -128
+          }
+        ]
+      }
+    },
+    "candidate_a_full_int8_cal1259_f32io": {
+      "name": "Candidate A \u2014 Full INT8 (cal=1259 train.csv, float32 I/O)",
+      "model_path": "models/mobilenetv3_full_int8_cal1259.tflite",
+      "config": {
+        "calibration_manifest": "data/manifests/train.csv",
+        "calibration_samples": 1259,
+        "supported_ops": [
+          "TFLITE_BUILTINS_INT8"
+        ],
+        "inference_input_type": "tf.float32 (default)",
+        "inference_output_type": "tf.float32 (default)"
+      },
+      "size_bytes": 1237808,
+      "size_mb": 1.238,
+      "size_mib": 1.18,
+      "compression_ratio_vs_fp32_tflite": 3.039838,
+      "size_reduction_percent": 67.104,
+      "flatbuffer_verification": {
+        "tensor_counts": {
+          "FLOAT32": 2,
+          "INT32": 56,
+          "INT8": 169
+        },
+        "constant_counts": {
+          "INT32": 56,
+          "INT8": 56
+        },
+        "operator_counts": {
+          "ADD": 7,
+          "CONV_2D": 41,
+          "DEPTHWISE_CONV_2D": 11,
+          "DEQUANTIZE": 1,
+          "FULLY_CONNECTED": 1,
+          "HARD_SWISH": 18,
+          "MEAN": 10,
+          "MUL": 19,
+          "PAD": 4,
+          "QUANTIZE": 1,
+          "SOFTMAX": 1
+        },
+        "float32_tensor_count": 2,
+        "int8_tensor_count": 169,
+        "int32_tensor_count": 56
+      },
+      "val_evaluation": {
+        "manifest": "data/manifests/val.csv",
+        "num_samples": 270,
+        "correct": 153,
+        "val_accuracy": 0.566667,
+        "per_class_recall": {
+          "crazing": 0.355556,
+          "inclusion": 0.022222,
+          "patches": 1.0,
+          "pitted_surface": 1.0,
+          "rolled-in_scale": 0.022222,
+          "scratches": 1.0
+        },
+        "worst_class_recall": 0.022222,
+        "worst_recall_class": "inclusion",
+        "predicted_class_distribution": {
+          "crazing": 28,
+          "inclusion": 1,
+          "patches": 81,
+          "pitted_surface": 70,
+          "rolled-in_scale": 1,
+          "scratches": 89
+        },
+        "input_details": [
+          {
+            "name": "serving_default_input_rgb_0_255:0",
+            "shape": [
+              1,
+              224,
+              224,
+              3
+            ],
+            "dtype": "float32",
+            "scale": 0.0,
+            "zero_point": 0
+          }
+        ],
+        "output_details": [
+          {
+            "name": "StatefulPartitionedCall:0",
+            "shape": [
+              1,
+              6
+            ],
+            "dtype": "float32",
+            "scale": 0.0,
+            "zero_point": 0
+          }
+        ]
+      }
+    },
+    "candidate_b_int16x8_cal150": {
+      "name": "Candidate B \u2014 INT16x8 (int16x8_with_float_fallback, cal=150 calibration.csv)",
+      "model_path": "models/mobilenetv3_int16x8.tflite",
+      "config": {
+        "mode": "int16x8_with_float_fallback",
+        "calibration_manifest": "data/manifests/calibration.csv",
+        "calibration_samples": 150,
+        "supported_ops": [
+          "EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8",
+          "TFLITE_BUILTINS"
+        ],
+        "inference_input_type": "tf.float32 (default)",
+        "inference_output_type": "tf.float32 (default)",
+        "strict_error": "Quantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'.\nQuantization to 16x8-bit not yet supported for op: 'HARD_SWISH'."
+      },
+      "size_bytes": 1368576,
+      "size_mb": 1.369,
+      "size_mib": 1.305,
+      "compression_ratio_vs_fp32_tflite": 2.74938,
+      "size_reduction_percent": 63.628,
+      "flatbuffer_verification": {
+        "tensor_counts": {
+          "FLOAT32": 38,
+          "INT16": 124,
+          "INT32": 3,
+          "INT64": 53,
+          "INT8": 53
+        },
+        "constant_counts": {
+          "INT16": 3,
+          "INT32": 3,
+          "INT64": 53,
+          "INT8": 53
+        },
+        "operator_counts": {
+          "ADD": 7,
+          "CONV_2D": 41,
+          "DEPTHWISE_CONV_2D": 11,
+          "DEQUANTIZE": 19,
+          "FULLY_CONNECTED": 1,
+          "HARD_SWISH": 18,
+          "MEAN": 10,
+          "MUL": 19,
+          "PAD": 4,
+          "QUANTIZE": 27,
+          "SOFTMAX": 1
+        },
+        "float32_tensor_count": 38,
+        "int8_tensor_count": 53,
+        "int32_tensor_count": 3
+      },
+      "val_evaluation": {
+        "manifest": "data/manifests/val.csv",
+        "num_samples": 270,
+        "correct": 45,
+        "val_accuracy": 0.166667,
+        "per_class_recall": {
+          "crazing": 0.0,
+          "inclusion": 0.0,
+          "patches": 0.0,
+          "pitted_surface": 0.0,
+          "rolled-in_scale": 0.0,
+          "scratches": 1.0
+        },
+        "worst_class_recall": 0.0,
+        "worst_recall_class": "crazing",
+        "predicted_class_distribution": {
+          "scratches": 270
+        },
+        "input_details": [
+          {
+            "name": "serving_default_input_rgb_0_255:0",
+            "shape": [
+              1,
+              224,
+              224,
+              3
+            ],
+            "dtype": "float32",
+            "scale": 0.0,
+            "zero_point": 0
+          }
+        ],
+        "output_details": [
+          {
+            "name": "StatefulPartitionedCall:0",
+            "shape": [
+              1,
+              6
+            ],
+            "dtype": "float32",
+            "scale": 0.0,
+            "zero_point": 0
+          }
+        ]
+      }
+    }
+  },
+  "qat_check": {
+    "package": "tensorflow-model-optimization",
+    "installed": false,
+    "version": null,
+    "note": "Not installed in .venv. Additionally, standard tfmot.quantization.keras.quantize_model does not natively support MobileNetV3Small's built-in Rescaling, Hard-Swish (relu/mul/add), or Squeeze-and-Excitation Multiply layers in TF 2.15 without custom QuantizeConfig wrappers."
+  }
+}
